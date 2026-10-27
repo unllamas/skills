@@ -25,6 +25,11 @@ Paralelizar cuesta tokens y dinero. Vale la pena cuando las partes son de verdad
 8. **Antes y después, medido.** Si los subagentes mejoran UI o rendimiento, cada uno mide antes y después y lo deja en su reporte con capturas o números.
 9. **Probá chico antes de escalar.** Con muchas porciones (por ejemplo veinte fuentes), corré primero con dos, ajustá el brief y recién después lanzá el resto.
 
+10. **Reporte de una pantalla.** Unas 40 líneas, siempre con el mismo formato: archivos, cobertura, verificación, una muestra de hasta 3 filas, dudas y lo que no se encontró. Nada de HTML, tablas largas ni fragmentos de documentos: los datos van a disco y nunca al reporte.
+11. **Reutilizar lo que existe.** El brief nombra los helpers y componentes que el subagente tiene que usar, para que no escriba los suyos.
+12. **Archivos propios con lista exacta**, y lo que no se toca, también con lista exacta.
+13. **Si aparece un problema de seguridad** (datos de personas expuestos, un sistema comprometido), el subagente para, no descarga nada más y lo reporta por el canal privado del proyecto, sin copiar los datos.
+
 ## Plantilla de brief
 
 ```
@@ -37,6 +42,22 @@ Entregá en: <ruta del archivo>, con este formato:
   | campo | valor | fuente | verificado (sí/no) |
 Respuesta final: 5 líneas de resumen + la ruta del archivo
 ```
+
+## Al integrar
+
+1. **Revisá con comandos que devuelvan poco**: conteos, totales y una muestra contra el original. Las dudas que marcó el subagente se resuelven, no se ignoran.
+2. **Corré lo que el subagente no pudo** (tests bloqueados, por ejemplo).
+3. **Un commit por entrega**, con `git add` de sus rutas. Si hay otro subagente corriendo, nunca `-A`.
+
+## Sesiones por etapa
+
+Una orquestación larga se parte en etapas. Al integrar cada entrega, o después de cinco o seis subagentes:
+
+- commit, push y PR;
+- el estado (lo hecho, lo pendiente, las decisiones y los agentes en curso) se escribe en un archivo de plan del repo;
+- la etapa siguiente arranca en una sesión nueva que lee ese plan.
+
+Así el contexto no se agota a mitad de camino.
 
 ## Reporte del orquestador
 

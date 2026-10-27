@@ -19,7 +19,29 @@ Al revés, "de raíz" no significa reescribir. Significa encontrar el punto úni
 
 Escribí en una frase qué está mal, en términos generales: no "el avatar del header tiene dos letras", sino "los avatares sin foto muestran a veces una inicial y a veces dos, con colores distintos según la vista".
 
-### 2. Mapear orígenes y apariciones
+### 2. Traducir lo que se dice a una regla
+
+La gente describe lo que siente, no la regla que se rompió. Antes de tocar nada, buscá la regla:
+
+| Lo que se dice | Regla en juego |
+|---|---|
+| "No se entiende que se puede tocar" | Una apariencia por tipo, acción visible sin hover, flecha en lo que navega |
+| "Se corta", "queda feo en el celu" | Una línea para cifras y títulos, nunca scroll horizontal |
+| "Es chico para tocar", "toco y no pasa nada" | 44 px, respuesta al tocar |
+| "Al escribir se agranda la pantalla" | Campos de 16 px en mobile |
+| "No entiendo este número" | Unidad, referencia y explicación al lado |
+| "Hay demasiado", "no sé dónde mirar" | Lista corta, detalle en una hoja, conclusión antes que tabla |
+| "Hay mucho texto", "no impacta" | Una card, una cifra y una frase |
+| "Salta el layout", "a veces está y a veces no" | Reservar el lugar, deshabilitar con motivo en vez de ocultar |
+| "No se ve cuál elegí" | El elegido con color de marca y los demás apagados |
+| "Parece hecho por una IA", "parece un template" | Lo que no hacemos (gradientes, etiquetitas, íconos en cuadraditos) |
+| "No se ve igual que lo otro" | Componente compartido en vez de clases sueltas |
+| "No puedo mandar esta parte" | Estado y secciones en la URL |
+| "El gráfico no es proporcional" | La barra llena es el total |
+
+Si el pedido es ambiguo, hacé una sola pregunta, con opciones concretas y una recomendación. Si es claro, actuá.
+
+### 3. Mapear orígenes y apariciones
 
 - **Orígenes:** dónde se genera el valor o el estilo, sea un componente, un helper, un token o una query. Buscá en todo el repo y no solo en el archivo de la captura.
 - **Apariciones:** todas las pantallas que lo usan, incluidas las que no usan el componente compartido y lo reimplementan a mano.
@@ -34,19 +56,29 @@ Armá una tabla:
 
 **Criterio de cierre:** grep sin resultados nuevos.
 
-### 3. Corregir en el origen
+### 4. Corregir en el origen
 
 - Un solo lugar define el comportamiento.
 - Las reimplementaciones a mano pasan a usar el origen compartido.
 - Si el arreglo cambia algo visible en lugares que nadie reportó, listalos en la entrega.
 
-### 4. Barrer
+### 5. Barrer
 
 Recorré cada aparición de la tabla, en mobile y desktop y en light y dark (ver `probar-antes-de-entregar`). La tabla final tiene que estar toda en ✓.
 
-### 5. Dejar la regla escrita
+### 6. Dejar la regla escrita
 
 Si el defecto era una regla de diseño (por ejemplo "lo informativo no lleva borde"), agregala a la guía de diseño o a las instrucciones del repo, para que el próximo agente no la rompa.
+
+### 7. Reportar
+
+Un reporte corto:
+
+- qué cambió;
+- qué regla se aplicó;
+- en qué pantallas quedó aplicado, que es la tabla del barrido;
+- qué regla nueva quedó escrita;
+- y, si el pedido trajo una forma nueva de decir lo mismo, la frase agregada a la tabla de traducción.
 
 ## Reglas duras
 

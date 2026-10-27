@@ -1,0 +1,57 @@
+# Back merge automático: cada push a main (una publicación o un hotfix) se lleva a dev,
+# para que dev nunca quede atrás de producción.
+#
+# Pushea con una deploy key (secreto DEPLOY_KEY) que puede saltear la protección de dev.
+# Si main y dev chocan, o la deploy key falla, abre un PR main → dev con la etiqueta
+# back-merge para resolverlo a mano (con merge commit, nunca squash).
+
+name: Back merge a dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: back-merge
+  cancel-in-progress: false
+
+jobs:
+  back-merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - name: Llevar main a dev
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then echo "dev ya tiene todo lo de main."; exit 0; fi
+
+          if git merge --no-edit -m "chore: back merge main → dev" origin/main && git push origin HEAD:dev; then
+            echo "main quedó integrado en dev."
+            exit 0
+          fi
+          git merge --abort 2>/dev/null || true
+
+          gh label create back-merge --color 0E8A16 --description "main tiene cambios que dev todavía no" --force || true
+          if [ -n "$(gh pr list --base dev --head main --state open --json number -q '.[].number')" ]; then
+            echo "Ya hay un PR main → dev abierto."
+            exit 0
+          fi
+          gh pr create --base dev --head main --label back-merge \
+            --title "chore: back merge main → dev" \
+            --body "El back merge automático no pudo integrar main en dev (conflicto o rama protegida). Resolverlo con un merge commit, sin squash, para que las dos ramas compartan la historia. Registro: $RUN"

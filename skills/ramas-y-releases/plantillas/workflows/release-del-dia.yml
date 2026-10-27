@@ -1,0 +1,60 @@
+# Release de GitHub una vez por día: junta lo que llegó a main ese día (publicaciones,
+# hotfixes y datos) en un solo release con la fecha como etiqueta (2026-10-17).
+# Si el día ya tiene release, lo actualiza (mueve la etiqueta y rehace las notas).
+# Si main no cambió desde el último release, no hace nada.
+# Lo que se agregue a mano debajo de "<!-- a mano -->" se conserva.
+
+name: Release del día
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 23:30 en UTC-3; ajustá a tu zona
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  TZ: America/Argentina/Buenos_Aires # zona horaria del equipo
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Crear o actualizar el release del día
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          TARGET="$(git rev-parse origin/main)"
+          # El día es el del último commit de main en la zona del equipo, no la hora del cron.
+          TAG="$(git log -1 --format=%cd --date=format-local:%Y-%m-%d origin/main)"
+
+          # Último release de un día anterior (etiqueta con forma de fecha).
+          PREV="$(git tag --list '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' --sort=-creatordate | grep -vx "$TAG" | head -1 || true)"
+          if [ -n "$PREV" ] && [ "$(git rev-parse "$PREV^{commit}")" = "$TARGET" ]; then
+            echo "main no cambió desde $PREV."; exit 0
+          fi
+
+          ARGS=(-f tag_name="$TAG" -f target_commitish="$TARGET")
+          [ -n "$PREV" ] && ARGS+=(-f previous_tag_name="$PREV")
+          gh api "repos/${{ github.repository }}/releases/generate-notes" "${ARGS[@]}" -q .body > notas.md
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release view "$TAG" --json body -q .body | sed -n '/^<!-- a mano -->/,$p' >> notas.md
+            git tag -f "$TAG" "$TARGET"
+            git push -f origin "refs/tags/$TAG"
+            gh release edit "$TAG" --title "$TAG" --notes-file notas.md --draft=false --latest
+          else
+            gh release create "$TAG" --target "$TARGET" --title "$TAG" --notes-file notas.md
+          fi

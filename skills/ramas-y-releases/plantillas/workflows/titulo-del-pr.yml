@@ -1,0 +1,22 @@
+# Valida que el título del PR siga Conventional Commits: con squash, el título es el
+# commit que queda en la rama. Marcalo como check obligatorio en las reglas de dev y main.
+
+name: Título del PR
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  titulo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conventional Commits (commitlint)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          npm install --no-save @commitlint/cli @commitlint/config-conventional
+          [ -f commitlint.config.mjs ] || echo "export default { extends: ['@commitlint/config-conventional'] };" > commitlint.config.mjs
+          printf '%s\n' "$TITLE" | npx commitlint --verbose

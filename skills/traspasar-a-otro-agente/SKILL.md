@@ -1,6 +1,6 @@
 ---
 name: traspasar-a-otro-agente
-description: Cómo escribir un prompt para que otro agente, otra sesión u otro modelo continúe o replique un trabajo. Lleva objetivo, contexto, referencias, qué es y qué no es, reglas negativas, qué skill se pisa y la condición de cierre. También cubre cómo dejar documentada una sesión para retomarla después. Usar cuando piden "generame un prompt para…", al delegar a una sesión remota o en la nube, y antes de cerrar una sesión larga que va a seguir en otra.
+description: Cómo escribir un prompt para que otro agente, otra sesión u otro modelo continúe o replique un trabajo. Lleva objetivo, contexto, referencias, qué es y qué no es, reglas negativas, qué skill se pisa y la condición de cierre. También cubre cómo dejar documentada una sesión para retomarla después. Usar cuando piden "generame un prompt para…", al delegar una tarea a otro agente, y antes de cerrar una sesión larga que va a seguir en otra.
 ---
 
 # Traspasar a otro agente
@@ -54,7 +54,7 @@ Usalas como inspiración, no como copia exacta.
 1. **Las reglas negativas son las más importantes.** Lo que el agente no debe hacer (mergear, tocar producción, inventar datos, abrir otra rama) es lo que más se rompe si no se escribe.
 2. **Nombrá los conflictos con skills.** Si en esta tarea algo se hace distinto de lo que dice una skill instalada, decilo explícitamente. Si no, el agente sigue la skill.
 3. **Condición de cierre verificable.** "Que quede bien" no sirve. "PR en draft contra `dev`, con preview en mobile y desktop adjunto" sí.
-4. **Que la sesión remota no se trabe.** Si el agente corre en un entorno donde nadie va a contestar en tiempo real, indicale que no frene esperando respuesta: que decida con criterio, deje la duda anotada y siga.
+4. **Que el agente no se trabe.** Si nadie va a contestarle en tiempo real, indicale que no frene esperando respuesta: que decida con criterio, deje la duda anotada y siga.
 5. **Sin contexto privado.** El traspaso no lleva lo que la persona contó en confianza si no hace falta para la tarea (ver `cuidar-datos-sensibles`).
 6. **Adaptá al modelo destino.** Un modelo más chico necesita pasos más explícitos y menos ambigüedad. Uno más grande, menos pasos y más criterio.
 
@@ -77,5 +77,5 @@ No lo dejes solo en el chat. El chat se compacta, se cierra y se pierde.
 | Prompt de tres líneas con "seguí con lo de antes" | Objetivo, contexto, reglas y cierre |
 | No dice qué no hacer | Reglas negativas explícitas |
 | Se olvida de que una skill instalada contradice la tarea | Nombrar el reemplazo |
-| La sesión remota se frena en una pregunta | Pedir que decida y lo anote |
+| El agente se frena esperando una respuesta | Pedir que decida y lo anote |
 | "Documentado" solo en el chat | Ticket, PR o archivo del repo |

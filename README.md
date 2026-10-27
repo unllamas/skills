@@ -16,28 +16,36 @@ O copiá la carpeta de la skill que quieras a `~/.claude/skills/` (global) o a `
 
 ## Referencia
 
+### Git y entregas
+
+- **[ramas-y-releases](./skills/ramas-y-releases/SKILL.md)**: flujo `dev`/`main`. Rama por tarea con squash a `dev`, publicación con merge commit, hotfix desde `main` con back merge, un release por día y Conventional Commits. El agente no mergea sin pedido explícito. Incluye la plantilla de PR y los workflows de back merge, release diario y título del PR.
+- **[cerrar-el-ciclo](./skills/cerrar-el-ciclo/SKILL.md)**: define "terminado". El cambio llega al destino pedido y se verifica ahí, con la CI leída entera, el ticket al día y un reporte de entrega.
+- **[convenciones-de-codigo](./skills/convenciones-de-codigo/SKILL.md)**: idioma, dónde va cada archivo, reutilizar antes de crear, no silenciar reglas, el costo de cada servicio nuevo y commits limpios.
+
 ### Cómo se trabaja
 
-- **[analizar-antes-de-codear](./skills/analizar-antes-de-codear/SKILL.md)**: convierte un pedido abierto en dos o tres opciones con trade-offs y una recomendación. No toca código hasta que hay decisión.
-- **[cerrar-el-ciclo](./skills/cerrar-el-ciclo/SKILL.md)**: define "terminado". El cambio llega al destino pedido, con la CI leída entera y un reporte de entrega, y nunca se mergea sin una orden explícita.
+- **[analizar-antes-de-codear](./skills/analizar-antes-de-codear/SKILL.md)**: convierte un pedido abierto en dos o tres opciones con trade-offs y una recomendación, sin tocar código hasta que hay decisión.
 - **[hablar-claro](./skills/hablar-claro/SKILL.md)**: sin jerga, con la ruta exacta en la UI, evidencia para cada afirmación, dónde quedó cada cosa y esperas narradas.
-- **[diagnosticar-reclamos](./skills/diagnosticar-reclamos/SKILL.md)**: lleva un reclamo de cliente a un diagnóstico verificable. Producción en solo lectura, ventana correcta, sin cuentas de demo.
-- **[arreglar-de-raiz](./skills/arreglar-de-raiz/SKILL.md)**: un defecto que se ve en un lugar se busca en todos y se corrige en su origen.
+- **[diagnosticar-reclamos](./skills/diagnosticar-reclamos/SKILL.md)**: lleva un reclamo a un diagnóstico verificable, con producción en solo lectura, la ventana correcta y sin cuentas de demo.
+- **[arreglar-de-raiz](./skills/arreglar-de-raiz/SKILL.md)**: traduce lo que se describe a la regla rota, busca el defecto en todos lados y lo corrige en su origen.
 
 ### Interfaces
 
-- **[ui-para-gente-que-no-lee](./skills/ui-para-gente-que-no-lee/SKILL.md)**: separa lo clickeable de lo informativo, deja el color solo en las acciones y elimina saltos de layout y scroll horizontal. Mobile first.
+- **[ui-para-gente-que-no-lee](./skills/ui-para-gente-que-no-lee/SKILL.md)**: separa lo clickeable de lo informativo, deja el color solo en las acciones, elimina saltos de layout y scroll horizontal, y cubre mobile first y accesibilidad.
 - **[mostrar-datos](./skills/mostrar-datos/SKILL.md)**: datos cocinados y no crudos, con unidades, orden con sentido, gráficos con escala honesta y nada de claves internas.
 - **[escribir-copy](./skills/escribir-copy/SKILL.md)**: texto corto y concreto, en el registro de la audiencia, con números que impacten.
-- **[iterar-ui-con-capturas](./skills/iterar-ui-con-capturas/SKILL.md)**: rondas de feedback visual con previews hechas con componentes reales. Responde punto por punto y no permite regresiones.
-- **[probar-antes-de-entregar](./skills/probar-antes-de-entregar/SKILL.md)**: el agente hace su propio QA: toca cada botón, mide en cuatro anchos y revisa light y dark.
+- **[iterar-ui-con-capturas](./skills/iterar-ui-con-capturas/SKILL.md)**: previews descartables hechas con componentes reales, y rondas de feedback que se responden punto por punto sin regresiones.
+- **[probar-antes-de-entregar](./skills/probar-antes-de-entregar/SKILL.md)**: el agente hace su propio QA. Toca cada botón, mide en cuatro anchos y revisa light y dark.
+- **[estresar-componente](./skills/estresar-componente/SKILL.md)**: prueba un componente con el peor caso real de tus datos en una página temporal, y reporta lo que se rompe.
+- **[revisar-cambio-de-interfaz](./skills/revisar-cambio-de-interfaz/SKILL.md)**: revisión de solo lectura de un diff de UI, con gravedad, estado y veredicto.
+- **[seo-y-geo](./skills/seo-y-geo/SKILL.md)**: títulos, JSON-LD, HTML prerenderizado, imágenes para compartir, sitemap, robots y `llms.txt`.
 
 ### Datos, agentes y medición
 
 - **[cuidar-datos-sensibles](./skills/cuidar-datos-sensibles/SKILL.md)**: secretos, datos personales y lo dicho en el chat no entran al repo.
-- **[orquestar-subagentes](./skills/orquestar-subagentes/SKILL.md)**: el orquestador va en el modelo capaz y los subagentes en uno barato. Cada uno tiene un alcance que no se pisa con otro y el orquestador consolida y verifica.
+- **[orquestar-subagentes](./skills/orquestar-subagentes/SKILL.md)**: el orquestador va en el modelo capaz y los subagentes en uno barato, con alcances que no se pisan, reportes cortos y sesiones por etapa.
 - **[traspasar-a-otro-agente](./skills/traspasar-a-otro-agente/SKILL.md)**: prompts de traspaso con reglas negativas y una condición de cierre verificable.
-- **[instrumentar-analitica](./skills/instrumentar-analitica/SKILL.md)**: cada feature define sus eventos, se excluyen las cuentas internas y las respuestas se dan en números concretos.
+- **[instrumentar-analitica](./skills/instrumentar-analitica/SKILL.md)**: cada feature define sus eventos, se excluyen las cuentas internas y los cambios se deciden con datos y se miden después.
 
 ## Inspiración
 

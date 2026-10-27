@@ -26,6 +26,22 @@ Cada palabra que agregás compite con la acción que la persona vino a hacer. El
 11. **Señalar no es acusar.** Al mostrar algo que merece atención (una anomalía, un desvío), describí el hecho y no lo juzgues: "Pago fuera de término" y no "Pago sospechoso".
 12. **Reutilizá el tono que ya existe.** Si el producto ya tiene textos de marketing, partí de ellos. No inventes un tono nuevo en cada pantalla.
 
+### Detalles que delatan descuido
+
+- **Concordancia**: "1 dato" y "2 datos". Género sin barras: "la persona a cargo" en lugar de "el/la encargado/a".
+- **Un nombre por cosa** en todo el producto. Si se llama "pedido" en una pantalla, no es "orden" en otra.
+- **Los links dicen adónde llevan.** Nunca "acá" ni un "ver más" suelto.
+- **Sin "¡Ups!", "Algo salió mal" ni "exitosamente".**
+- **Las pantallas vacías orientan** y ofrecen el paso siguiente.
+- **Sin adjetivos valorativos** ("escandaloso", "increíble"). Los hechos, con su fuente.
+- **Fechas cortas** ("9 oct 2026"), salvo donde el contexto pida la larga.
+
+### Resúmenes hechos con IA
+
+- **Solo lo que dice el texto.** Si una parte está en un anexo que no se publicó, se dice, no se supone.
+- **Se presentan como hechos con IA**, y como revisados cuando alguien los revisó.
+- **Antes de publicar en lote**, revisá a mano una muestra contra el original.
+
 ## Textos para compartir y difusión
 
 En un post, una descripción para un foro o un README público:

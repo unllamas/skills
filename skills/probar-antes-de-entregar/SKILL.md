@@ -1,6 +1,6 @@
 ---
 name: probar-antes-de-entregar
-description: QA funcional y visual que el agente hace sobre su propia UI antes de mostrarla. Tocar cada botón, usar cada control, descargar lo que se descarga, escanear lo que se escanea, medir en varios anchos, revisar light y dark, y confirmar que el preview que se comparte muestra la versión nueva. Usar antes de entregar cualquier pantalla, componente o flujo interactivo, y antes de pedir feedback visual. Para buscar los casos de datos extremos, combinar con una skill tipo break-ui.
+description: QA funcional y visual que el agente hace sobre su propia UI antes de mostrarla. Tocar cada botón, usar cada control, descargar lo que se descarga, escanear lo que se escanea, medir en varios anchos, revisar light y dark, y confirmar que el preview que se comparte muestra la versión nueva. Usar antes de entregar cualquier pantalla, componente o flujo interactivo, y antes de pedir feedback visual. Para los casos de datos extremos, ver `estresar-componente`.
 ---
 
 # Probar antes de entregar
@@ -21,18 +21,14 @@ Probá como un usuario impaciente en el celular, no como el autor que sabe por d
 4. **Feedback en cada acción.** Si algo tarda, se ve que está cargando (skeleton o indicador). Navegar "en segundo plano" sin señal en pantalla es un bug.
 5. **Anchos reales.** Medí en 320, 375, 768 y 1280 px como mínimo. En cada uno, comprobá que no hay scroll horizontal, que no se corta texto y que valores y fechas no se parten en dos líneas.
 6. **Light y dark.** Las dos variantes, con captura de cada una.
-7. **Estados raros.** Probá vacío, cargando, error, un solo elemento y muchísimos. Para datos extremos realistas, usá una skill de stress test.
+7. **Estados raros.** Probá vacío, cargando, error, un solo elemento y muchísimos. Para datos extremos realistas, usá `estresar-componente`.
 8. **Coherencia de datos.** Lo que dice el resumen coincide con el detalle. No hay listas duplicadas, ni un "compite contra nadie" mientras la lista muestra otra cosa, ni un orden ilógico (por ejemplo "provisional" después de "definitivo").
 9. **El preview es la versión nueva.** Antes de pasar un link, confirmá que el deploy terminó y que muestra el cambio. Si no, avisá.
 10. **Medí, no mires.** Para afirmar "no hay scroll horizontal" o "no hay salto de layout", medilo: `scrollWidth > clientWidth`, posición del elemento antes y después de cargar. Que se vea bien en una captura no es lo mismo que comprobarlo.
 
-## Cómo probar sin levantar todo
+## Si no se pudo probar algo
 
-Si el entorno no permite levantar el proyecto completo (máquina chica o servicios pesados):
-
-- Probá contra el preview desplegado de la rama.
-- Usá un navegador headless para recorrer, clickear y medir.
-- Si no hay forma de probar, decilo en la entrega: "No probé X porque Y". Nunca lo des por probado.
+Decilo en la entrega: "No probé X porque Y". Nunca lo des por probado. Probar contra el entorno de prueba de la rama con un navegador headless (recorrer, clickear, medir) suele alcanzar.
 
 ## Formato de reporte
 

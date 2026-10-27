@@ -21,19 +21,29 @@ La persona piensa en imágenes. Una captura con tres bullets vale más que un p�
 4. **Dos variantes y no cinco.** A y B, con la diferencia nombrada en una línea. Si querés sumar una tercera "sorpresa", marcala como tal.
 5. **Por sección.** En pantallas largas, una captura por sección para que el feedback sea preciso.
 
+6. **La preview es descartable.** Va en una ruta que existe solo en desarrollo (por ejemplo `/vista-previa/<nombre>`), en una carpeta ignorada por git, y nunca se commitea. Para cambiar una página que ya existe, se copia a la preview y se cambia la copia.
+7. **Revisala antes de mostrarla.** Sacá capturas en 375 y 1280 px **comparadas contra la versión actual**. Confirmá que no hay scroll horizontal, que la consola no tiene errores y que lo importante está en la primera pantalla. Corregí y volvé a capturar: cada vuelta es una versión.
+
 ### Durante las rondas
 
-6. **Respondé cada bullet.** Si llegan siete puntos, la respuesta tiene siete puntos, con la misma numeración, cada uno con "hecho", "no lo hice porque…" o "necesito que me aclares…".
-7. **Sin regresiones.** Antes de mandar la ronda nueva, revisá que lo corregido en las rondas anteriores sigue corregido. Llevá la lista acumulada.
-8. **Una versión nueva no pisa la anterior.** Si la persona quiere comparar, `v2` va en un archivo, ruta o rama aparte.
-9. **Entregá visible.** Cada ronda llega como imágenes que la persona ve sin buscar. "Ya está, fijate en el preview" sin link no es una entrega.
-10. **Un idioma y una variante hasta pulir.** Si el entregable se va a multiplicar (idiomas, tamaños, formatos), iterá sobre uno solo y multiplicá cuando esté aprobado.
-11. **Leé el elogio como dato.** "Me gusta X, pero…" significa que X se queda tal cual. No lo cambies "para mejorarlo".
+8. **Respondé cada bullet.** Si llegan siete puntos, la respuesta tiene siete puntos, con la misma numeración, cada uno con "hecho", "no lo hice porque…" o "necesito que me aclares…".
+9. **Sin regresiones.** Antes de mandar la ronda nueva, revisá que lo corregido en las rondas anteriores sigue corregido. Llevá la lista acumulada.
+10. **Una versión nueva no pisa la anterior.** Si la persona quiere comparar, `v2` va en un archivo, ruta o rama aparte.
+11. **Entregá visible.** Cada ronda llega como imágenes que la persona ve sin buscar. "Ya está, fijate en el preview" sin link no es una entrega.
+12. **Un idioma y una variante hasta pulir.** Si el entregable se va a multiplicar (idiomas, tamaños, formatos), iterá sobre uno solo y multiplicá cuando esté aprobado.
+13. **Leé el elogio como dato.** "Me gusta X, pero…" significa que X se queda tal cual. No lo cambies "para mejorarlo".
 
 ### Al cerrar
 
-12. **Documentá lo elegido.** La captura final y las decisiones ("se eligió B; el CTA va abajo porque…") van al ticket o al PR, así la implementación no depende de la memoria del chat.
-13. **Si una regla se repitió, escribila.** Si en dos rondas corregiste lo mismo (por ejemplo "lo informativo sin borde"), agregalo a la guía de diseño del repo.
+14. **Documentá lo elegido.** La captura final y las decisiones ("se eligió B; el CTA va abajo porque…") van al ticket o al PR, así la implementación no depende de la memoria del chat.
+15. **Si una regla se repitió, escribila.** Si en dos rondas corregiste lo mismo (por ejemplo "lo informativo sin borde"), agregalo a la guía de diseño del repo.
+
+### Al aprobarse
+
+1. Pasá el código de la preview a las páginas y los componentes reales, con sus eventos de analítica.
+2. Compará la ruta real con la preview para confirmar que quedaron iguales.
+3. Borrá la preview y comprobá que no quedaron rutas temporales registradas.
+4. Abrí el PR con las capturas.
 
 ## Formato de respuesta a una ronda
 

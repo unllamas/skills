@@ -41,11 +41,18 @@ Un gráfico que se puede leer mal se va a leer mal. Si sugiere una conclusión f
 16. **Seleccionar es resaltar y apagar.** Al elegir un elemento, se pinta ese y se atenúa el resto. No alcanza con un borde fino.
 17. **Gráfico para series y tabla para buscar.** Una serie temporal en tabla no se lee. Un dato puntual en gráfico tampoco.
 
+18. **Partes de un total: la barra mide su porcentaje del total**, aunque se muestren solo las primeras. Si no, la más grande parece el 100%.
+19. **Una card, una cifra y una frase.** La cifra grande y una oración corta, sin adjetivos. El matiz y los casos van en el detalle.
+20. **Dos gráficos chicos seguidos van en dos columnas en desktop**, cada uno con su título. Si falta uno, el otro ocupa la fila.
+21. **La ficha de una entidad va en dos columnas en desktop**: a la izquierda, fija, quién es y sus cifras, y a la derecha los gráficos y las listas. En mobile, una sola columna.
+22. **Montos comparables entre años**: en moneda constante (ajustados por inflación), con la referencia visible ("en pesos de ago 2026").
+23. **Las fuentes al final**, siempre en el mismo lugar: una fila por origen, con el link oficial y una copia archivada si la hay. Sin "Fuente:" repetido por toda la página.
+
 ### Análisis antes de mostrarlo
 
-18. **Ventana correcta.** Si el producto cambia rápido, 90 días pueden mezclar realidades distintas. Confirmá la ventana con quien pregunta.
-19. **Excluí lo que no es real.** Cuentas internas, de demo, de prueba y bots. Si no podés excluirlos, decí cuánto pesan en el resultado.
-20. **Números concretos y no tablas abstractas.** Si te dicen "no entendí la tabla", respondé con frases del tipo "de 40 cuentas nuevas, 12 llegaron al paso 3".
+24. **Ventana correcta.** Si el producto cambia rápido, 90 días pueden mezclar realidades distintas. Confirmá la ventana con quien pregunta.
+25. **Excluí lo que no es real.** Cuentas internas, de demo, de prueba y bots. Si no podés excluirlos, decí cuánto pesan en el resultado.
+26. **Números concretos y no tablas abstractas.** Si te dicen "no entendí la tabla", respondé con frases del tipo "de 40 cuentas nuevas, 12 llegaron al paso 3".
 
 ## Errores típicos del agente
 

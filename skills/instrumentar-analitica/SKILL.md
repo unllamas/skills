@@ -20,26 +20,47 @@ Al revés, un número mal medido es peor que ninguno: si incluye cuentas de prue
 1. **Cada feature define sus eventos en el mismo PR.** Qué acción importa, qué evento la registra y qué propiedades lleva.
 2. **Eventos en inglés y documentación en el idioma del equipo.** Los nombres siguen `objeto_accion` en snake_case (`product_created`, `checkout_started`). Títulos de dashboards, descripciones e insights van en el idioma del equipo.
 3. **Ids estables en los elementos.** Un atributo de tracking en los botones clave (`data-track="…"`) para no depender de textos que cambian.
-4. **Solo producción.** Staging y desarrollo no ensucian los datos, o van a un proyecto aparte.
-5. **Las cuentas internas se excluyen** por filtro en la herramienta, no a mano en cada análisis.
-6. **Sin datos personales en los eventos.** Ni mails, ni teléfonos, ni contenido de mensajes. Ver `cuidar-datos-sensibles`.
-7. **Una fuente de verdad para la configuración.** Dashboards y funnels definidos en un script o archivo versionado, para recrearlos y que otra persona los entienda. No como clicks sueltos en la UI.
-8. **Versionado con números.** Si un flujo cambia y hay que comparar versiones, la propiedad `version` es incremental (1, 2, 3) y no el id de un ticket.
+4. **Medición declarativa.** Los clics importantes se miden con un atributo, sin JS: `data-track="area.element.action"` y las propiedades como `data-track-<nombre>`. El nombre de evento sigue el formato `área.elemento.acción`, en inglés y snake_case: `search.no_results`, `home.question.open`.
+5. **Componentes que miden solos.** Hojas, buscadores, selectores, links externos y descargas registran su evento desde el componente compartido. No se repite en cada pantalla.
+6. **Catálogo de eventos** en el repo, con la descripción de cada uno en el idioma del equipo (qué hizo la persona y qué propiedades lleva), sincronizado con la herramienta por script.
+7. **Solo producción.** Staging y desarrollo no ensucian los datos, o van a un proyecto aparte.
+8. **Las cuentas internas se excluyen** por filtro en la herramienta, no a mano en cada análisis.
+9. **Sin datos personales en los eventos.** Ni mails, ni teléfonos, ni contenido de mensajes. Ver `cuidar-datos-sensibles`.
+10. **Una fuente de verdad para la configuración.** Dashboards y funnels definidos en un script o archivo versionado, para recrearlos y que otra persona los entienda. No como clicks sueltos en la UI.
+11. **Versionado con números.** Si un flujo cambia y hay que comparar versiones, la propiedad `version` es incremental (1, 2, 3) y no el id de un ticket.
 
 ### Al analizar
 
-9. **Primero la pregunta.** Escribí en una frase qué se quiere saber y qué decisión depende de eso.
-10. **Ventana correcta.** Confirmala con quien pregunta. Para un producto que cambia rápido, ventanas cortas (7 o 15 días) y comparables.
-11. **Excluí lo que no es real**: cuentas internas, de demo, de prueba y bots. Si no se puede, decí cuánto pesan.
-12. **No uses la base de producción para analítica** si existe una herramienta de analítica. No cargues la base con consultas pesadas.
-13. **Respuesta en números concretos:** "De 40 cuentas nuevas en 7 días, 12 conectaron un canal (30%). El mayor abandono está en el paso 3". No tablas abstractas.
-14. **Terminá en una acción:** qué cambiarías y qué evento lo mediría.
-15. **Links directos.** Al dashboard, al insight o a la consulta, para que la persona lo abra.
+12. **Primero la pregunta.** Escribí en una frase qué se quiere saber y qué decisión depende de eso.
+13. **Ventana correcta.** Confirmala con quien pregunta. Para un producto que cambia rápido, ventanas cortas (7 o 15 días) y comparables.
+14. **Excluí lo que no es real**: cuentas internas, de demo, de prueba y bots. Si no se puede, decí cuánto pesan.
+15. **No uses la base de producción para analítica** si existe una herramienta de analítica. No cargues la base con consultas pesadas.
+16. **Respuesta en números concretos:** "De 40 cuentas nuevas en 7 días, 12 conectaron un canal (30%). El mayor abandono está en el paso 3". No tablas abstractas.
+17. **Terminá en una acción:** qué cambiarías y qué evento lo mediría.
+18. **Links directos.** Al dashboard, al insight o a la consulta, para que la persona lo abra.
+
+### Decidir un cambio con los datos de uso
+
+19. **Datos de al menos dos semanas**: vistas, clics, scroll, clics sin respuesta y búsquedas sin resultados. Sin contar las páginas en las que se estuvo trabajando.
+20. **¿Posición o UX?** Si algo se usa poco y está debajo de donde baja la mayoría, es un problema de posición. Si está a la vista y nadie lo toca, es de UX. Respondé con las cifras.
+21. **Un plan corto** con la métrica que va a mostrar si funcionó.
+22. **Preview antes del código**, y después el PR.
+23. **Medir después.** Anotá en la herramienta el día que se publica, y en el PR, qué métrica mirar y cuándo. Si no mejoró, se dice.
+
+Con poco tráfico, una diferencia chica es una señal y no una conclusión.
+
+### Privacidad y pruebas
+
+- **Sin cookies ni grabación de sesiones** si no hacen falta. Así no se necesita banner.
+- **Las búsquedas se pueden registrar**, recortadas (por ejemplo a 80 caracteres). Datos escritos en formularios, nunca.
+- **Un proyecto de analítica por producto.** Si hay varios conectores configurados, usá el del proyecto y ningún otro.
+- **En desarrollo no se envía nada.** Un flag de debug imprime los eventos en la consola.
+- **Muchas herramientas descartan navegadores automatizados.** Para probar con un navegador headless contra producción, hace falta disimular `navigator.webdriver`.
 
 ### Accesos
 
-16. **Usá el acceso que ya existe.** Si una sesión anterior configuró la integración, buscala antes de pedir una key nueva o de decir "no tengo acceso".
-17. **Si no podés, pasos exactos.** Cada paso manual con su link directo a la pantalla de la herramienta, y verificá que la opción existe antes de mandarla a buscar.
+24. **Usá el acceso que ya existe.** Si una sesión anterior configuró la integración, buscala antes de pedir una key nueva o de decir "no tengo acceso".
+25. **Si no podés, pasos exactos.** Cada paso manual con su link directo a la pantalla de la herramienta, y verificá que la opción existe antes de mandarla a buscar.
 
 ## Errores típicos del agente
 
