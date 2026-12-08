@@ -34,6 +34,8 @@ Si el proyecto usa tickets:
 - **Cada pedido tiene un ticket.** Buscá primero si ya existe uno relacionado. Si no, crealo.
 - **Un tema, un ticket.** No partas en tres algo que se resuelve junto.
 - **El estado acompaña al PR**: "en progreso" al abrirlo y "hecho" al mergearlo.
+- **"Hecho" quiere decir criterios verificados.** Antes de cerrar un ticket, probá cada criterio de aceptación en el entorno donde se puede ver, tildá en el cuerpo del ticket solo los que comprobaste y dejá un comentario con lo que hiciste y lo que viste. Lo que no pudiste verificar queda sin tildar, con el motivo. Que los tests pasen no prueba una pantalla.
+- **Revisá que el PR cierre el ticket de verdad.** `Closes #N` solo cierra cuando el PR entra a la rama por defecto. Si la base es otra (por ejemplo `dev`), cerralo a mano después de publicar.
 - **Lo que queda fuera de alcance** va a un ticket nuevo o al backlog, no a un comentario perdido en el chat.
 - **Las decisiones y capturas finales** van al ticket o al PR, para poder retomar sin el chat.
 
@@ -64,3 +66,4 @@ Si algo no llegó, la línea lo dice. Nunca se omite.
 | Deja un monitor corriendo sin decir nada | Nadie sabe qué se está esperando | Decir qué esperás y cuánto suele tardar |
 | Abre el PR y no mueve el ticket | El tablero miente | Cambiar el estado junto con el PR |
 | Omite lo que no hizo | La persona lo descubre después | Línea "Falta" en el reporte |
+| Cierra el ticket con un comentario y los criterios sin tildar | Nadie sabe si se cumplieron | Probar cada criterio, tildarlo y dejar la evidencia |
