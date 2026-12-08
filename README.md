@@ -20,6 +20,7 @@ O copiá la carpeta de la skill que quieras a `~/.claude/skills/` (global) o a `
 
 - **[ramas-y-releases](./skills/ramas-y-releases/SKILL.md)**: flujo `dev`/`main`. Rama por tarea con squash a `dev`, publicación con merge commit, hotfix desde `main` con back merge, un release por día y Conventional Commits. El agente no mergea sin pedido explícito. Incluye la plantilla de PR y los workflows de back merge, release diario y título del PR.
 - **[cerrar-el-ciclo](./skills/cerrar-el-ciclo/SKILL.md)**: define "terminado". El cambio llega al destino pedido y se verifica ahí, con la CI leída entera, el ticket al día y un reporte de entrega.
+- **[escribir-issues](./skills/escribir-issues/SKILL.md)**: issues que se entienden de un vistazo. Tipo nativo (Bug, Feature, Task), labels `area:`, título `Sección: qué cambia` y cuerpo con problema, propuesta y criterios de aceptación.
 - **[convenciones-de-codigo](./skills/convenciones-de-codigo/SKILL.md)**: idioma, dónde va cada archivo, reutilizar antes de crear, no silenciar reglas, el costo de cada servicio nuevo y commits limpios.
 
 ### Cómo se trabaja

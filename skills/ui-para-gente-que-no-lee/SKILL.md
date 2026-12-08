@@ -64,8 +64,11 @@ Por defecto, menos es más. Antes de agregar un elemento, preguntate si alguien 
 26. **Aire inferior.** Botones fijos abajo con espacio sobre el borde y la safe area. Nada pegado al borde de la pantalla.
 27. **El menú mobile se abre, se cierra y no genera doble scroll.** Probalo con la página scrolleada a la mitad.
 
+### Formularios
+
 28. **Campos de 16 px en mobile.** Con menos, iOS agranda la página al enfocar. Nunca bloquees el zoom.
 29. **El teclado correcto** con `type`, `inputMode` y `enterKeyHint`, y una respuesta visible al tocar (`active:`).
+30. **El botón principal de un formulario nunca está deshabilitado por datos que faltan.** Un botón gris que no hace nada no explica qué falta, y la persona no sabe qué hacer. El botón se puede tocar siempre. Al tocarlo se valida, el campo con error se pinta (borde y foco en rojo) y debajo dice lo que hay que poner ("Poné un teléfono o un email. Con uno alcanza."), y el foco va al primer campo con error. La línea del mensaje está reservada siempre, vacía o con una ayuda, para que el error no empuje el formulario. Los errores aparecen después del primer intento, nunca mientras la persona escribe por primera vez. Solo se deshabilita mientras se envía, para no mandar dos veces, y con el texto de lo que está pasando ("Guardando…").
 
 ### Accesibilidad y movimiento
 
@@ -75,10 +78,10 @@ Por defecto, menos es más. Antes de agregar un elemento, preguntate si alguien 
 
 ### Estados
 
-30. **Un solo estado de "trabajando".** No muestres dos spinners distintos para lo mismo, ni un "listo" que a nadie le importa.
-31. **El vacío se explica.** "No hay datos para este período" junto con la acción posible, y nunca una tabla vacía muda.
-32. **No le digas al usuario lo obvio.** No le muestres en qué dispositivo está ni le expliques la UI con texto cuando la UI se puede explicar sola.
-33. **Lo que se comparte vive en la URL.** La tab, el filtro o la sección abierta que alguien querría mandar por chat quedan en la URL. Cada título de sección largo tiene su ancla.
+31. **Un solo estado de "trabajando".** No muestres dos spinners distintos para lo mismo, ni un "listo" que a nadie le importa.
+32. **El vacío se explica.** "No hay datos para este período" junto con la acción posible, y nunca una tabla vacía muda.
+33. **No le digas al usuario lo obvio.** No le muestres en qué dispositivo está ni le expliques la UI con texto cuando la UI se puede explicar sola.
+34. **Lo que se comparte vive en la URL.** La tab, el filtro o la sección abierta que alguien querría mandar por chat quedan en la URL. Cada título de sección largo tiene su ancla.
 
 ## Lo que no hacemos
 
@@ -98,6 +101,7 @@ Antes de entregar una pantalla, comprobá cada punto:
 - [ ] Está revisado en light y en dark.
 - [ ] El estado vacío y el de carga están diseñados.
 - [ ] El estado compartible está en la URL.
+- [ ] Ningún botón principal está deshabilitado por datos que faltan: al tocarlo, explica qué falta.
 
 ## Errores típicos del agente
 
@@ -110,4 +114,5 @@ Antes de entregar una pantalla, comprobá cada punto:
 | Abrir un sheet resetea el scroll | Conservar la posición |
 | Ajuste solo en light mode | Revisar y ajustar también dark |
 | Opción que desaparece si no hay datos | Opción deshabilitada con motivo |
+| Botón "Guardar" gris hasta que el formulario está completo | Botón activo que al tocarlo marca qué falta, campo por campo |
 | Card con card adentro con card adentro | Un nivel de contenedor y separadores |
