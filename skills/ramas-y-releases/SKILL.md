@@ -92,6 +92,8 @@ gh pr create --base main --head dev --title "chore(release): $(date +%F)" --gene
 2. Probá el entorno de `dev` en celular y en escritorio, en las pantallas que cambiaron.
 3. Mergeá con **"Create a merge commit"**, nunca con squash ni rebase.
 4. Seguí el deploy y confirmá el cambio en la URL de producción.
+5. Confirmá también lo que **no** tiene que estar en producción: botones o cuentas de prueba, orígenes de otros entornos, datos de demo. Si el entorno se decide en el build, mirá qué quedó compilado en el bundle de producción.
+6. Si en ese camino aparece algo roto en producción, el pedido de publicar ya incluye el hotfix y su back merge. No se le devuelve el paso a la persona.
 
 Mejor seguido y chico que de a meses. Puede haber varias publicaciones en un día: el release del día las junta.
 
@@ -192,6 +194,7 @@ Se controla con un hook `commit-msg` y, en cada PR, con el workflow [`titulo-del
 | Crea la rama desde un `dev` local viejo | `git switch -c … origin/dev` después de `fetch` |
 | Squash en la publicación `dev → main` | Merge commit |
 | Hotfix sin back merge | Back merge en la misma sesión, y confirmarlo |
+| Mergea varios PRs a la vez y publica sin probar dev | Mergear de a uno, esperar el deploy de dev, probar y recién ahí publicar |
 | Hotfix que arrastra cambios de `dev` | Salir de `origin/main`, con el arreglo mínimo |
 | Crea un release por cada merge, o a mano | Uno por día, lo arma el workflow |
 | Actualización de datos directo a `main` | PR a `dev` |
