@@ -1,6 +1,6 @@
 ---
 name: cerrar-el-ciclo
-description: Define cuándo una tarea está terminada de verdad. El cambio tiene que llegar al destino que se pidió (PR, entorno de prueba, producción), verificado ahí, con la CI leída entera, el ticket al día y un reporte de entrega con links. El turno no se cierra esperando. Usar al terminar cualquier implementación, antes de decir "listo", y siempre que el pedido diga "llevalo a…", "mergealo" o "abrí el PR". Las reglas de ramas, merges, hotfix y releases están en `ramas-y-releases`.
+description: Define cuándo una tarea está terminada de verdad. El cambio tiene que llegar al destino que se pidió (PR, entorno de prueba, producción), verificado ahí, con la CI leída entera, el ticket al día y un reporte de entrega con links. El turno no se cierra esperando. Usar al terminar cualquier implementación, antes de decir "listo", y siempre que el pedido diga "llevalo a…", "mergealo" o "abrí el PR". Las reglas de ramas, merges y hotfix están en `ramas-y-releases`, y las de releases en `releases-y-changelog`.
 ---
 
 # Cerrar el ciclo

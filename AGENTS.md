@@ -33,3 +33,4 @@ En Windows, los symlinks necesitan el modo desarrollador activado y `git config 
 - Una rama por tarea desde `main` (`feat/…`, `fix/…`, `docs/…`), PR a `main` con squash. `main` es lo que se publica.
 - Commits y títulos de PR en Conventional Commits, con la descripción en español (`feat: …`, `fix: …`).
 - Issues según `skills/escribir-issues`.
+- Cada PR que cambia algo para quien instala las skills suma su línea en `CHANGELOG.md`, bajo la fecha en que se mergea (`skills/releases-y-changelog`). Este repo no tiene release del día.

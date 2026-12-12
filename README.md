@@ -24,6 +24,7 @@ skills/            ← la única copia
 .claude/skills  →  ../skills   (Claude Code)
 AGENTS.md          ← las instrucciones del repo, para todos los agentes
 CLAUDE.md          ← solo @AGENTS.md
+CHANGELOG.md       ← qué cambió, día por día
 ```
 
 Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escribir una skill están en [AGENTS.md](./AGENTS.md).
@@ -32,7 +33,8 @@ Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escrib
 
 ### Git y entregas
 
-- **[ramas-y-releases](./skills/ramas-y-releases/SKILL.md)**: flujo `dev`/`main`. Rama por tarea con squash a `dev`, publicación con merge commit, hotfix desde `main` con back merge, un release por día y Conventional Commits. El agente no mergea sin pedido explícito. Incluye la plantilla de PR y los workflows de back merge, release diario y título del PR.
+- **[ramas-y-releases](./skills/ramas-y-releases/SKILL.md)**: flujo `dev`/`main`. Rama por tarea con squash a `dev`, publicación con merge commit, hotfix desde `main` con back merge y Conventional Commits. El agente no mergea sin pedido explícito. Incluye la plantilla de PR y los workflows de back merge y título del PR.
+- **[releases-y-changelog](./skills/releases-y-changelog/SKILL.md)**: un release de GitHub por día, armado por un workflow, y un `CHANGELOG.md` a mano para quien usa el producto. Incluye el workflow del release diario y la plantilla del changelog.
 - **[cerrar-el-ciclo](./skills/cerrar-el-ciclo/SKILL.md)**: define "terminado". El cambio llega al destino pedido y se verifica ahí, con la CI leída entera, el ticket al día y un reporte de entrega.
 - **[escribir-issues](./skills/escribir-issues/SKILL.md)**: issues que se entienden de un vistazo. Tipo nativo (Bug, Feature, Task), labels `area:`, título `Sección: qué cambia` y cuerpo con problema, propuesta y criterios de aceptación.
 - **[convenciones-de-codigo](./skills/convenciones-de-codigo/SKILL.md)**: idioma, dónde va cada archivo, reutilizar antes de crear, no silenciar reglas, el costo de cada servicio nuevo y commits limpios.
