@@ -9,6 +9,7 @@ Lo que cambió en las skills, día por día.
 - Las skills se encuentran desde `.agents/skills` y `.claude/skills`, y las instrucciones del repo están en un solo `AGENTS.md`.
 
 ### Cambiado
+- Todas las descriptions siguen el mismo molde, «qué hace» + «Usar cuando…», con 300 caracteres como máximo.
 - `ramas-y-releases` queda solo con ramas, PRs, publicación, hotfix y back merge. El release del día pasó a `releases-y-changelog`.
 - Todas las skills tienen el mismo esqueleto: Postura, Reglas duras y Errores típicos del agente. `estresar-componente`, `revisar-cambio-de-interfaz`, `seo-y-geo` y `convenciones-de-codigo` se reescribieron con esa forma.
 

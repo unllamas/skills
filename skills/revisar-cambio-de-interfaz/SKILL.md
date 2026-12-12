@@ -1,11 +1,11 @@
 ---
 name: revisar-cambio-de-interfaz
-description: Revisión de solo lectura de un cambio de interfaz (una rama, cambios sin commitear o un PR) contra las reglas de diseño, mobile, accesibilidad, textos y movimiento. Busca lo que el cambio rompió, empeoró o dejó a medias, y devuelve una tabla con gravedad y veredicto. Usar antes de commitear un cambio de UI grande, al integrar lo que hizo un subagente, o cuando piden "revisá esto". Para críticas del sitio entero, ver `ui-para-gente-que-no-lee`.
+description: Revisa en solo lectura un diff de UI y reporta lo que rompió, empeoró o dejó a medias, con gravedad y veredicto. Usar cuando hay un cambio de UI grande para commitear, se integra lo que hizo un subagente o piden "revisá esto".
 ---
 
 # Revisar un cambio de interfaz
 
-Esta skill hace UNA cosa: responder **"¿este cambio empeoró algo?"**, no "¿qué está mal en todo el sitio?".
+Esta skill hace UNA cosa: responder **"¿este cambio empeoró algo?"**, no "¿qué está mal en todo el sitio?". Para una crítica del sitio entero, ver `ui-para-gente-que-no-lee`.
 
 ## Postura
 

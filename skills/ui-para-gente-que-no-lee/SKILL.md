@@ -1,11 +1,11 @@
 ---
 name: ui-para-gente-que-no-lee
-description: Reglas de criterio visual para interfaces que usan personas apuradas y no técnicas. Cubre qué es clickeable y qué es informativo, el color primario solo en acciones, nada de cards dentro de cards, cero saltos de layout, nada de scroll horizontal, valores en una sola línea, mobile first, targets táctiles, sheets, estados vacíos, light y dark. Usar al diseñar, construir o revisar cualquier pantalla o componente, y al recibir feedback visual. Para cómo mostrar tablas, números y gráficos, ver `mostrar-datos`. Para el texto, ver `escribir-copy`.
+description: Aplica criterio visual para gente apurada y no técnica, con lo clickeable distinguible, sin saltos de layout ni scroll horizontal, mobile first. Usar cuando se diseña, construye o revisa una pantalla o un componente, o llega feedback visual.
 ---
 
 # UI para gente que no lee
 
-Esta skill hace UNA cosa: que una persona que entra apurada, desde el celular y sin leer, entienda qué es cada cosa y qué puede tocar. No es sobre estética de marca ni animación, sino sobre legibilidad y affordance.
+Esta skill hace UNA cosa: que una persona que entra apurada, desde el celular y sin leer, entienda qué es cada cosa y qué puede tocar. No es sobre estética de marca ni animación, sino sobre legibilidad y affordance. Para tablas, números y gráficos, ver `mostrar-datos`. Para el texto, ver `escribir-copy`.
 
 ## Postura
 

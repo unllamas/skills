@@ -1,6 +1,6 @@
 ---
 name: instrumentar-analitica
-description: Cómo medir lo que se construye y cómo responder preguntas con analítica. Cada pantalla o acción nueva define sus eventos, que se nombran en inglés y se documentan en el idioma del equipo. Se excluyen las cuentas internas, se mide solo en producción y se trabaja con la ventana correcta. Toda respuesta termina en un número concreto y en un cambio posible. Usar al construir una feature, al armar dashboards o funnels, y al responder "¿cuántos…?", "¿por qué cayó…?" o "¿se usa esto?".
+description: Define los eventos de cada feature, excluye las cuentas internas y responde preguntas con un número y un cambio posible. Usar cuando se construye una feature, se arman dashboards o funnels, o preguntan "¿cuántos…?", "¿por qué cayó…?" o "¿se usa esto?".
 ---
 
 # Instrumentar analítica

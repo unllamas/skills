@@ -1,6 +1,6 @@
 ---
 name: iterar-ui-con-capturas
-description: Cómo trabajar una pantalla en rondas de feedback visual. Se muestran previews de mobile y desktop hechas con los componentes reales del proyecto, se reciben capturas con bullets y se responde punto por punto, sin regresiones entre rondas y con las versiones separadas (v1, v2). Al final se documenta lo elegido. Usar cuando la persona manda capturas con correcciones, pide "mostrame cómo quedaría", pide variantes A/B o está explorando el diseño de una pantalla nueva o existente.
+description: Trabaja una pantalla en rondas de feedback visual, con previews hechas con componentes reales y respuestas punto por punto sin regresiones. Usar cuando mandan capturas con correcciones, piden "mostrame cómo quedaría" o variantes A/B.
 ---
 
 # Iterar UI con capturas

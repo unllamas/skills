@@ -1,6 +1,6 @@
 ---
 name: cuidar-datos-sensibles
-description: Qué nunca entra a un repo, un commit, un PR, un nombre de rama, un log ni la documentación. Esto incluye secretos, datos personales propios o de terceros, cuentas mezcladas entre trabajo y personal, y lo que se habló en el chat sin declararlo público. Incluye cómo anonimizar, qué hacer si algo ya se filtró y la regla de no publicar datos que la fuente no publica. Usar antes de cada commit, al escribir documentación, al configurar credenciales o cuentas, y al trabajar con datos de personas.
+description: Mantiene secretos, datos personales y lo dicho en el chat fuera del repo, los commits, los logs y la documentación. Usar cuando se commitea, se escribe documentación, se configuran credenciales o se trabaja con datos de personas.
 ---
 
 # Cuidar datos sensibles

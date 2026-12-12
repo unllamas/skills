@@ -27,6 +27,7 @@ En Windows, los symlinks necesitan el modo desarrollador activado y `git config 
 - **Description**: dos oraciones, como máximo 300 caracteres. La primera dice qué hace y empieza con un verbo. La segunda empieza con «Usar cuando…». Las referencias a otras skills van en el cuerpo y no en la description.
 - **Errores típicos del agente** es una tabla con lo que hace el agente y lo que hay que hacer en su lugar (`Lo que hace | Qué hacer`).
 - Si una skill se suma, se renombra o se borra, el índice del README cambia en el mismo commit.
+- `python scripts/revisar-skills.py` (con `pyyaml`) revisa el frontmatter, la description y el esqueleto. Corre en cada PR que toca `skills/`.
 
 ## Git
 

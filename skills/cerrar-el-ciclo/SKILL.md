@@ -1,11 +1,11 @@
 ---
 name: cerrar-el-ciclo
-description: Define cuándo una tarea está terminada de verdad. El cambio tiene que llegar al destino que se pidió (PR, entorno de prueba, producción), verificado ahí, con la CI leída entera, el ticket al día y un reporte de entrega con links. El turno no se cierra esperando. Usar al terminar cualquier implementación, antes de decir "listo", y siempre que el pedido diga "llevalo a…", "mergealo" o "abrí el PR". Las reglas de ramas, merges y hotfix están en `ramas-y-releases`, y las de releases en `releases-y-changelog`.
+description: Define cuándo una tarea está terminada, cuando el cambio llega al destino pedido, se verifica ahí y se reporta con links. Usar cuando se termina una implementación, antes de decir "listo", o el pedido dice "llevalo a…", "mergealo" o "abrí el PR".
 ---
 
 # Cerrar el ciclo
 
-Esta skill hace UNA cosa: que "terminado" signifique lo mismo para el agente y para la persona. No decide qué implementar (eso es `analizar-antes-de-codear`), ni cómo probarlo (`probar-antes-de-entregar`), ni por qué rama entra (`ramas-y-releases`). Decide hasta dónde tiene que llegar el trabajo y cómo se demuestra que llegó.
+Esta skill hace UNA cosa: que "terminado" signifique lo mismo para el agente y para la persona. No decide qué implementar (eso es `analizar-antes-de-codear`), ni cómo probarlo (`probar-antes-de-entregar`), ni por qué rama entra (`ramas-y-releases`), ni cómo se registra el release (`releases-y-changelog`). Decide hasta dónde tiene que llegar el trabajo y cómo se demuestra que llegó.
 
 ## Postura
 

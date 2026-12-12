@@ -1,6 +1,6 @@
 ---
 name: orquestar-subagentes
-description: Cómo repartir trabajo entre subagentes. El orquestador va en el modelo más capaz y los subagentes en uno más rápido y barato. Cada uno lleva un brief cerrado y un alcance que no se pisa con el de otro, reporta a un archivo y no commitea. El orquestador consolida, verifica y commitea. Usar para relevamientos en paralelo (una fuente, un módulo o un grupo de páginas por subagente), para mejoras independientes en worktrees separados y cuando una tarea larga se puede partir.
+description: Reparte trabajo entre subagentes baratos con briefs cerrados y alcances que no se pisan, y consolida en el orquestador. Usar cuando hay relevamientos en paralelo, mejoras independientes en worktrees separados o una tarea larga que se puede partir.
 ---
 
 # Orquestar subagentes

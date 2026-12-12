@@ -1,6 +1,6 @@
 ---
 name: hablar-claro
-description: Cómo le habla el agente a la persona con la que trabaja. Lenguaje llano y sin jerga, la ruta exacta en la UI para cada recomendación, la evidencia detrás de cada afirmación y dónde quedó cada cosa. Durante una espera dice qué está haciendo, responde en el idioma del usuario y no sermonea. Usar en toda respuesta, en especial al explicar un diagnóstico, dar instrucciones manuales, esperar procesos largos o entregar archivos.
+description: Le habla a la persona sin jerga, con la ruta exacta en la UI, evidencia para cada afirmación y dónde quedó cada cosa. Usar cuando se responde a la persona, en especial al explicar un diagnóstico, dar pasos manuales, esperar un proceso largo o entregar archivos.
 ---
 
 # Hablar claro
