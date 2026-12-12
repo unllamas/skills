@@ -1,6 +1,6 @@
 ---
 name: releases-y-changelog
-description: Arma un release de GitHub por día con un workflow y lleva a mano un `CHANGELOG.md` curado, sin mantener los dos con lo mismo. Usar cuando algo llega a producción, al cerrar el día, al armar o rehacer un release o al escribir el changelog.
+description: Arma un release de GitHub por día con un workflow y lleva a mano un `CHANGELOG.md` curado, sin mantener los dos con lo mismo. Usar cuando algo llega a producción, se cierra el día, hay que armar o rehacer un release o escribir el changelog.
 ---
 
 # Releases y changelog

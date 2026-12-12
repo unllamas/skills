@@ -1,6 +1,6 @@
 ---
 name: convenciones-de-codigo
-description: Convenciones de base para cualquier repo. Cubre idioma (código en inglés, documentación y textos en el idioma del equipo), dónde va cada archivo en un monorepo, reutilizar antes de crear, no silenciar reglas, decir el costo de cada servicio nuevo, commits con solo los archivos de la tarea y documentar el proceso en el mismo commit. Usar antes de crear un archivo, paquete o dependencia, antes de proponer una CI o un servicio, y al empezar cualquier cambio de código.
+description: Fija dónde va cada archivo, en qué idioma, qué reutilizar, qué no silenciar y qué entra en cada commit. Usar cuando empieza un cambio de código, antes de crear un archivo, paquete o dependencia, o al proponer una CI o un servicio.
 ---
 
 # Convenciones de código

@@ -1,6 +1,6 @@
 ---
 name: traspasar-a-otro-agente
-description: Cómo escribir un prompt para que otro agente, otra sesión u otro modelo continúe o replique un trabajo. Lleva objetivo, contexto, referencias, qué es y qué no es, reglas negativas, qué skill se pisa y la condición de cierre. También cubre cómo dejar documentada una sesión para retomarla después. Usar cuando piden "generame un prompt para…", al delegar una tarea a otro agente, y antes de cerrar una sesión larga que va a seguir en otra.
+description: Escribe el prompt para que otro agente o sesión siga un trabajo, con reglas negativas y una condición de cierre verificable. Usar cuando piden "generame un prompt para…", se delega una tarea o se cierra una sesión larga que sigue en otra.
 ---
 
 # Traspasar a otro agente

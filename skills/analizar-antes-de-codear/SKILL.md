@@ -1,6 +1,6 @@
 ---
 name: analizar-antes-de-codear
-description: La fase previa a implementar. Entender el pedido, mapear lo que ya existe, proponer opciones con trade-offs y una recomendación, y esperar la decisión antes de tocar código. Incluye las reglas para no inflar el alcance, reutilizar antes de crear y separar lo de hoy de lo de después. Usar cuando el pedido dice "analicemos", "¿tiene sentido?", "¿nos sirve esto?", "no escribamos nada todavía", "¿qué opciones tenemos?", o cuando la tarea es grande o ambigua.
+description: Convierte un pedido abierto en dos o tres opciones con trade-offs y una recomendación, sin tocar código hasta que hay decisión. Usar cuando la tarea es grande o ambigua, o el pedido dice "analicemos", "¿tiene sentido?", "¿qué opciones tenemos?" o "no escribamos nada todavía".
 ---
 
 # Analizar antes de codear

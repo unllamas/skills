@@ -1,11 +1,11 @@
 ---
 name: escribir-copy
-description: Cómo escribir el texto que ve el usuario final, como títulos, botones, descripciones, estados, errores, onboarding, resúmenes y textos de difusión. Corto, concreto, en el registro local de la audiencia, sin jerga interna ni relleno, y con números que impacten. Usar al escribir o revisar cualquier texto de interfaz, landing, email, resumen de un documento largo o post para compartir. Para cómo le habla el agente a su usuario, ver `hablar-claro`.
+description: Escribe el texto que ve quien usa el producto, corto, concreto y en el registro de su audiencia. Usar cuando se escribe o revisa un texto de interfaz, una landing, un email, un resumen o un post para compartir.
 ---
 
 # Escribir copy
 
-Esta skill hace UNA cosa: que el texto de la interfaz diga algo concreto en la menor cantidad de palabras. No cubre diseño ni datos, solo palabras.
+Esta skill hace UNA cosa: que el texto de la interfaz diga algo concreto en la menor cantidad de palabras. No cubre diseño ni datos, solo palabras. Para cómo le habla el agente a la persona con la que trabaja, ver `hablar-claro`.
 
 ## Postura
 

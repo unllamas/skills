@@ -1,6 +1,6 @@
 ---
 name: mostrar-datos
-description: Cómo presentar datos a personas no expertas. Mostrar la conclusión y no la tabla cruda, con unidades explícitas, orden por defecto con sentido, gráficos con escala honesta, el período actual primero, tiempos relativos, siglas reemplazadas por nombre, color o logo, y valores normalizados en vez de claves internas. Usar al construir tablas, listas, gráficos, dashboards, paneles de admin o cualquier pantalla que muestre números, y al revisar un análisis antes de mostrarlo.
+description: Presenta datos cocinados y no crudos, con unidades, orden con sentido, gráficos con escala honesta y sin claves internas. Usar cuando se construyen tablas, listas, gráficos o dashboards, o se revisa un análisis antes de mostrarlo.
 ---
 
 # Mostrar datos

@@ -1,6 +1,6 @@
 ---
 name: probar-antes-de-entregar
-description: QA funcional y visual que el agente hace sobre su propia UI antes de mostrarla. Tocar cada botón, usar cada control, descargar lo que se descarga, escanear lo que se escanea, medir en varios anchos, revisar light y dark, y confirmar que el preview que se comparte muestra la versión nueva. Usar antes de entregar cualquier pantalla, componente o flujo interactivo, y antes de pedir feedback visual. Para los casos de datos extremos, ver `estresar-componente`.
+description: Hace el QA funcional y visual de la propia UI, tocando cada control, midiendo en varios anchos y revisando light y dark. Usar cuando se va a entregar una pantalla, un componente o un flujo interactivo, o antes de pedir feedback visual.
 ---
 
 # Probar antes de entregar

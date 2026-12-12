@@ -1,6 +1,6 @@
 ---
 name: escribir-issues
-description: Cómo abrir y mantener issues de GitHub. Define el tipo (Bug, Feature, Task), los labels de área, cuándo usar milestone, sub-issues y blocked by, la convención de títulos y la estructura del cuerpo. Usar antes de crear un issue, al reetiquetar issues existentes, al pasar una decisión a un issue o cuando el pedido dice "abrí un issue", "anotalo para no perderlo" o "trackealo".
+description: Abre y mantiene issues de GitHub con tipo nativo, labels de área, título con la sección y qué cambia, y cuerpo con problema, propuesta y criterios. Usar cuando se crea o reetiqueta un issue, o dicen "abrí un issue", "anotalo" o "trackealo".
 ---
 
 # Escribir issues

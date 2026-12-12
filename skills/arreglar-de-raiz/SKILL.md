@@ -1,6 +1,6 @@
 ---
 name: arreglar-de-raiz
-description: Cómo arreglar un defecto que aparece en un lugar pero existe en muchos, por ejemplo una inconsistencia visual (avatares, botones, colores, hovers), un patrón roto en varias páginas o un dato mal formateado. Primero se mapean todos los orígenes y todas las apariciones, después se corrige la causa compartida de una vez y al final se barre todo el producto para confirmar. Usar cuando llega un reporte con una captura de "esto está mal acá", cuando un bug "vuelve", o cuando la persona dice "seguimos con el mismo error".
+description: Corrige un defecto en su origen y en todos los lugares donde aparece, no solo en el de la captura. Usar cuando llega un reporte de "esto está mal acá", cuando un bug vuelve o cuando dicen "seguimos con el mismo error".
 ---
 
 # Arreglar de raíz

@@ -1,6 +1,6 @@
 ---
 name: diagnosticar-reclamos
-description: Cómo investigar un reclamo de un cliente o usuario ("a X no le funciona Y", con captura o sin ella). Se lee producción en solo lectura, se confirma la ventana de tiempo, se excluyen cuentas internas y de demo, se ordenan hipótesis por probabilidad con evidencia y se separa workaround de arreglo. Cierra con un ticket y la ruta exacta en la UI. Usar ante cualquier ticket de soporte, captura de un cliente, "¿sabemos qué le pasa a…?" o "lo acaban de reportar".
+description: Lleva un reclamo de un cliente a un diagnóstico verificable, leyendo producción en solo lectura y separando workaround de arreglo. Usar cuando llega un ticket de soporte o una captura de un cliente, o preguntan "¿sabemos qué le pasa a…?" o "lo acaban de reportar".
 ---
 
 # Diagnosticar reclamos

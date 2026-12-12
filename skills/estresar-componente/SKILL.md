@@ -1,6 +1,6 @@
 ---
 name: estresar-componente
-description: Probar un componente con el peor caso real de los propios datos del proyecto, por ejemplo el nombre más largo, el monto más grande, listas vacías o de uno, personas sin foto, campos faltantes o un ancho de 320 px. Se prueba en una página temporal de desarrollo que no se commitea, y se reporta lo que se rompe a la vista con su arreglo. Usar al crear o cambiar un componente que muestra datos variables, cuando piden "fijate si aguanta" o "probá casos raros", y al revisar la regla de una sola línea.
+description: Prueba un componente con el peor caso real de los datos del proyecto, en una página temporal que no se commitea, y reporta lo que se rompe. Usar cuando se crea o cambia un componente con datos variables, o piden "fijate si aguanta" o "probá casos raros".
 ---
 
 # Estresar un componente

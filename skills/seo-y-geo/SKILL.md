@@ -1,6 +1,6 @@
 ---
 name: seo-y-geo
-description: SEO para buscadores y GEO para motores de IA en un sitio de contenido. Cubre título y descripción por página, JSON-LD, HTML prerenderizado legible sin JavaScript, imágenes para compartir, sitemap, robots.txt, llms.txt, enlaces internos en los dos sentidos, URLs pensadas y páginas privadas no indexables. Usar al crear una página o un tipo de entidad nuevo, al cambiar títulos o rutas, o cuando algo no aparece en Google o se ve mal al compartir.
+description: Deja cada página pública lista para buscadores y motores de IA, con título, JSON-LD, HTML prerenderizado, sitemap, robots y `llms.txt`. Usar cuando se crea una página o un tipo de entidad, cambian títulos o rutas, o algo no aparece en Google o se ve mal al compartir.
 ---
 
 # SEO y GEO

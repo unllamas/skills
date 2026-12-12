@@ -1,0 +1,33 @@
+# Revisa que cada skill cumpla las reglas de AGENTS.md: frontmatter válido,
+# description con el molde y el largo máximo, y el esqueleto de secciones.
+# Corre solo cuando cambian las skills o el script (unos segundos por PR).
+
+name: Skills
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/revisar-skills.py"
+      - ".github/workflows/skills.yml"
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/revisar-skills.py"
+      - ".github/workflows/skills.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python scripts/revisar-skills.py
