@@ -14,6 +14,20 @@ npx skills@latest add unllamas/skills
 
 O copiá la carpeta de la skill que quieras a `~/.claude/skills/` (global) o a `.claude/skills/` (por proyecto).
 
+## Estructura del repo
+
+Las skills viven en un solo lugar, `skills/`. Cada agente las encuentra por un symlink, así que no hay copias que se desincronicen:
+
+```
+skills/            ← la única copia
+.agents/skills  →  ../skills   (Codex y los agentes que leen .agents/)
+.claude/skills  →  ../skills   (Claude Code)
+AGENTS.md          ← las instrucciones del repo, para todos los agentes
+CLAUDE.md          ← solo @AGENTS.md
+```
+
+Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escribir una skill están en [AGENTS.md](./AGENTS.md).
+
 ## Referencia
 
 ### Git y entregas
