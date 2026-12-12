@@ -25,7 +25,7 @@ En Windows, los symlinks necesitan el modo desarrollador activado y `git config 
 - **Una sola cosa por skill**, en español, con el nombre de la carpeta en `kebab-case` igual al `name` del frontmatter.
 - **Esqueleto**: `# Título`, una línea con «Esta skill hace UNA cosa: …», y después **Postura**, **Reglas duras** y **Errores típicos del agente**, siempre y en ese orden. **Flujo**, **Formato** y cualquier sección propia van entre Reglas duras y Errores típicos.
 - **Description**: dos oraciones, como máximo 300 caracteres. La primera dice qué hace y empieza con un verbo. La segunda empieza con «Usar cuando…». Las referencias a otras skills van en el cuerpo y no en la description.
-- **Errores típicos del agente** es una tabla de dos columnas: `Lo que hace | Qué hacer`.
+- **Errores típicos del agente** es una tabla con lo que hace el agente y lo que hay que hacer en su lugar (`Lo que hace | Qué hacer`).
 - Si una skill se suma, se renombra o se borra, el índice del README cambia en el mismo commit.
 
 ## Git

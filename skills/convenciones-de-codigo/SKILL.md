@@ -5,7 +5,21 @@ description: Convenciones de base para cualquier repo. Cubre idioma (código en 
 
 # Convenciones de código
 
-Esta skill hace UNA cosa: que el código nuevo se parezca al que ya está y caiga en el lugar correcto. No es una guía de estilo de un lenguaje, sino las reglas que se repiten en cualquier proyecto.
+Esta skill hace UNA cosa: que el código nuevo se parezca al que ya está y caiga en el lugar correcto.
+
+## Postura
+
+No es una guía de estilo de un lenguaje, sino las reglas que se repiten en cualquier proyecto. Un agente tiende a crear antes que buscar, a silenciar una regla antes que entenderla y a sumar un servicio sin decir cuánto cuesta. Cada una de esas cosas deja el repo un poco más difícil de mantener.
+
+## Reglas duras
+
+1. **Código en inglés, todo lo demás en el idioma del equipo.**
+2. **Los contratos públicos no se renombran** sin un plan de migración.
+3. **Antes de crear, buscá lo que ya existe**: helper, componente, dependencia o credencial.
+4. **Ninguna regla se silencia sin motivo**, ni se bajan umbrales de la CI, ni se saltean hooks.
+5. **Antes de proponer un servicio o una CI, decí cuánto cuesta.**
+6. **En el commit, solo los archivos de la tarea.** Si cambia un proceso, su documento y su skill van en el mismo commit.
+7. **Antes de dar algo por terminado**, corré lint, tipos y tests, más el chequeo visual si hay interfaz. Anotá cada resultado. Si uno no se pudo correr, decí cuál y por qué.
 
 ## Idioma
 
@@ -57,10 +71,6 @@ Antes de proponer una CI, un workflow programado, una función, una base o un se
 - **Un commit por entrega**, con un cuerpo que explique qué cambia y por qué.
 - **El formato** está en `ramas-y-releases`.
 - **Si cambia un proceso, su documento y su skill se actualizan en el mismo commit.** Si es un proceso nuevo, va con su documento, su skill y su entrada en las instrucciones del repo.
-
-## Antes de dar algo por terminado
-
-Corré lint, tipos y tests, más el chequeo visual si hay interfaz. Anotá cada resultado. Si uno no se pudo correr, decí cuál y por qué.
 
 ## Errores típicos del agente
 

@@ -4,7 +4,7 @@ Skills para agentes de código (Claude Code, Codex, Cursor y cualquier agente qu
 
 Salen de cientos de sesiones de trabajo real con agentes. Cada una junta las mismas correcciones que hubo que repetir una y otra vez: trabajo que quedaba a medias, explicaciones en jerga, pantallas entregadas sin probar, datos mostrados en crudo y arreglos que solo tapaban el síntoma.
 
-Cada skill hace **una sola cosa** y tiene la misma forma: postura, reglas duras, flujo y una tabla de errores típicos del agente con lo que hay que hacer en su lugar.
+Cada skill hace **una sola cosa** y tiene el mismo esqueleto: **Postura**, **Reglas duras** y **Errores típicos del agente**, siempre y en ese orden. Entre las reglas y los errores puede haber un **Flujo**, un **Formato** u otras secciones propias. Los errores típicos son una tabla con lo que hace el agente y lo que hay que hacer en su lugar.
 
 ## Instalar
 

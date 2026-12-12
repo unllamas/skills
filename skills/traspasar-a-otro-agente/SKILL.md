@@ -13,7 +13,16 @@ El agente que recibe el prompt no vio esta conversación. No sabe qué se descar
 
 Un buen traspaso es corto donde puede y explícito donde importa: en las reglas negativas y en la condición de cierre.
 
-## Estructura del prompt
+## Reglas duras
+
+1. **Las reglas negativas son las más importantes.** Lo que el agente no debe hacer (mergear, tocar producción, inventar datos, abrir otra rama) es lo que más se rompe si no se escribe.
+2. **Nombrá los conflictos con skills.** Si en esta tarea algo se hace distinto de lo que dice una skill instalada, decilo explícitamente. Si no, el agente sigue la skill.
+3. **Condición de cierre verificable.** "Que quede bien" no sirve. "PR en draft contra `dev`, con preview en mobile y desktop adjunto" sí.
+4. **Que el agente no se trabe.** Si nadie va a contestarle en tiempo real, indicale que no frene esperando respuesta: que decida con criterio, deje la duda anotada y siga.
+5. **Sin contexto privado.** El traspaso no lleva lo que la persona contó en confianza si no hace falta para la tarea (ver `cuidar-datos-sensibles`).
+6. **Adaptá al modelo destino.** Un modelo más chico necesita pasos más explícitos y menos ambigüedad. Uno más grande, menos pasos y más criterio.
+
+## Formato del prompt
 
 ```
 # <Título de la tarea>
@@ -48,15 +57,6 @@ Usalas como inspiración, no como copia exacta.
 - Al terminar, reportá: rama, PR, rutas, qué quedó sin hacer.
 - Si tenés una duda bloqueante, decidí con criterio, anotala en el reporte y seguí. No frenes esperando respuesta.
 ```
-
-## Reglas duras
-
-1. **Las reglas negativas son las más importantes.** Lo que el agente no debe hacer (mergear, tocar producción, inventar datos, abrir otra rama) es lo que más se rompe si no se escribe.
-2. **Nombrá los conflictos con skills.** Si en esta tarea algo se hace distinto de lo que dice una skill instalada, decilo explícitamente. Si no, el agente sigue la skill.
-3. **Condición de cierre verificable.** "Que quede bien" no sirve. "PR en draft contra `dev`, con preview en mobile y desktop adjunto" sí.
-4. **Que el agente no se trabe.** Si nadie va a contestarle en tiempo real, indicale que no frene esperando respuesta: que decida con criterio, deje la duda anotada y siga.
-5. **Sin contexto privado.** El traspaso no lleva lo que la persona contó en confianza si no hace falta para la tarea (ver `cuidar-datos-sensibles`).
-6. **Adaptá al modelo destino.** Un modelo más chico necesita pasos más explícitos y menos ambigüedad. Uno más grande, menos pasos y más criterio.
 
 ## Documentar para retomar
 

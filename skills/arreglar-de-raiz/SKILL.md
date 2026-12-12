@@ -13,6 +13,14 @@ Una captura muestra un síntoma en una pantalla. Casi nunca es el único lugar. 
 
 Al revés, "de raíz" no significa reescribir. Significa encontrar el punto único (el componente, el helper, el token o la función de formato) donde nace el problema, y corregirlo ahí.
 
+## Reglas duras
+
+1. **No hay arreglo de un solo lugar sin búsqueda.** Antes de tocar, buscá todas las apariciones.
+2. **El arreglo va en el origen y no en cada pantalla.** Si corregís cinco pantallas a mano, a la sexta le va a volver a pasar.
+3. **Light y dark, mobile y desktop.** Un fix que cubre una sola variante es parcial.
+4. **Nada de cambios gratuitos.** Lo que no es el patrón reportado no se toca. Si ves otro problema, anotalo aparte.
+5. **Si es urgente, se separa.** Si hay que sacar un hotfix ya, sacá el arreglo mínimo y abrí un ticket con la tabla para el arreglo de raíz. No mezcles los dos en un hotfix a medias.
+
 ## Flujo
 
 ### 1. Nombrar el patrón
@@ -79,14 +87,6 @@ Un reporte corto:
 - en qué pantallas quedó aplicado, que es la tabla del barrido;
 - qué regla nueva quedó escrita;
 - y, si el pedido trajo una forma nueva de decir lo mismo, la frase agregada a la tabla de traducción.
-
-## Reglas duras
-
-1. **No hay arreglo de un solo lugar sin búsqueda.** Antes de tocar, buscá todas las apariciones.
-2. **El arreglo va en el origen y no en cada pantalla.** Si corregís cinco pantallas a mano, a la sexta le va a volver a pasar.
-3. **Light y dark, mobile y desktop.** Un fix que cubre una sola variante es parcial.
-4. **Nada de cambios gratuitos.** Lo que no es el patrón reportado no se toca. Si ves otro problema, anotalo aparte.
-5. **Si es urgente, se separa.** Si hay que sacar un hotfix ya, sacá el arreglo mínimo y abrí un ticket con la tabla para el arreglo de raíz. No mezcles los dos en un hotfix a medias.
 
 ## Errores típicos del agente
 
