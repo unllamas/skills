@@ -10,6 +10,7 @@ Lo que cambió en las skills, día por día.
 
 ### Cambiado
 - `ramas-y-releases` queda solo con ramas, PRs, publicación, hotfix y back merge. El release del día pasó a `releases-y-changelog`.
+- Todas las skills tienen el mismo esqueleto: Postura, Reglas duras y Errores típicos del agente. `estresar-componente`, `revisar-cambio-de-interfaz`, `seo-y-geo` y `convenciones-de-codigo` se reescribieron con esa forma.
 
 ## 2026-12-08
 

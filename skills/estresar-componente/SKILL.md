@@ -5,15 +5,27 @@ description: Probar un componente con el peor caso real de los propios datos del
 
 # Estresar un componente
 
-Esta skill hace UNA cosa: mostrar qué se rompe cuando entran los datos reales más feos. Los componentes se arman con datos amables, y producción recibe lo peor. No rediseña ni opina de estética.
+Esta skill hace UNA cosa: mostrar qué se rompe cuando entran los datos reales más feos. No rediseña ni opina de estética.
 
-## 1. Un componente por vez
+## Postura
 
-"La página de clientes" no es un componente. "La fila de la lista de clientes", sí. Si el pedido abarca varios, listalos y preguntá por cuál empezar. Decí en una oración qué recibe el componente, qué muestra y dónde vive.
+Los componentes se arman con datos amables, y producción recibe lo peor. Un caso inventado no prueba nada: `"aaaaaaaa…"` se descarta con razón con un "eso no pasa". El caso que convence es el que ya está en los datos del proyecto.
 
-## 2. Qué muestra y de dónde sale
+## Reglas duras
 
-Armá una tabla con cada valor visible:
+1. **Un componente por vez.** "La página de clientes" no es un componente. "La fila de la lista de clientes", sí. Si el pedido abarca varios, listalos y preguntá por cuál empezar.
+2. **El peor caso sale de tus datos, nunca inventado**, con una consulta o un script. Si no hay datos, el límite del esquema.
+3. **Se prueba el componente real, sin cambios.** Lo que cambia son los datos que recibe.
+4. **La página de prueba no se commitea.** Se borra cuando quien pidió dice que terminó, y se comprueba que no quedó nada (`git status`, `grep -rn _estres`).
+5. **Se reporta solo lo que se ve roto**, no lo que podría romperse.
+6. **Números, montos y fechas nunca se cortan.** Qué hacer con otro valor largo se decide por campo: un nombre que identifica puede ir en dos líneas, y lo secundario se corta.
+7. **Se arregla solo si se pide.** Después de arreglar, se vuelven a mirar todos los escenarios, también el caso normal.
+
+## Flujo
+
+### 1. Qué muestra y de dónde sale
+
+Decí en una oración qué recibe el componente, qué muestra y dónde vive. Después, una tabla con cada valor visible:
 
 | Campo | Tipo | De dónde viene | Límite | ¿Puede faltar? |
 |---|---|---|---|---|
@@ -22,9 +34,7 @@ Incluí lo que se olvida: cantidades en los títulos, etiquetas, fechas relativa
 
 Los límites se buscan en el esquema de validación, la base, los tipos de la API o el `maxLength` del formulario. Si el frontend y el backend no coinciden, es un hallazgo en sí mismo.
 
-## 3. El peor caso, de tus datos
-
-**Nunca inventado.** `"aaaaaaaa…"` no prueba nada, y quien diseñó va a decir con razón "eso no pasa". El valor sale de los datos reales del proyecto, con una consulta o un script.
+### 2. La lista de peores casos
 
 | Qué | Peor caso |
 |---|---|
@@ -42,21 +52,15 @@ Los límites se buscan en el esquema de validación, la base, los tipos de la AP
 
 Repartí los casos entre filas, como en los datos reales, en vez de juntar todo en la primera. Escribí la lista antes de armar la página, y decí qué ejes descartaste y por qué.
 
-## 4. Página temporal
+### 3. Página temporal
 
-- Una ruta que existe solo en desarrollo (por ejemplo `/_estres`), con el **componente real** importado sin cambios.
+- Una ruta que existe solo en desarrollo (por ejemplo `/_estres`), con el componente real importado.
 - Un escenario debajo del otro, cada uno con su etiqueta, dentro de contenedores de 320 px y del ancho real donde vive el componente.
 - Los datos entran como props. La página no agrega estilos, no cambia tokens y no se conecta a datos en vivo.
-- **No se commitea.** Se borra cuando quien pidió dice que terminó. Después, comprobá que no quedó nada (`git status`, `grep -rn _estres`).
 
-## 5. Mirar una vez y reportar
+### 4. Mirar una vez
 
-Sacá una captura con un navegador headless, o pasá la URL. Reportá solo lo que se ve roto, no lo que podría romperse.
-
-| Escenario | Qué se ve | Causa | Arreglo |
-|---|---|---|---|
-
-Causas frecuentes:
+Sacá una captura con un navegador headless, o pasá la URL. Causas frecuentes de lo que se ve roto:
 
 | Se ve | Causa | Arreglo |
 |---|---|---|
@@ -70,7 +74,10 @@ Causas frecuentes:
 | `NaN`, `undefined`, `1284` sin separador | Número crudo | Formatear con la configuración regional y contemplar el faltante |
 | Texto cortado sin forma de leerlo | Solo `truncate` | Texto completo en `title` o en el detalle |
 
-Qué hacer con un valor largo se decide por campo. Un nombre que identifica puede ir en dos líneas, y lo secundario se corta. **Números, montos y fechas nunca se cortan.**
+## Formato del reporte
+
+| Escenario | Qué se ve | Causa | Arreglo |
+|---|---|---|---|
 
 Cerrá con:
 
@@ -79,10 +86,6 @@ Cerrá con:
 - lo que aguantó.
 
 "Todo aguantó" es un buen reporte.
-
-## 6. Arreglar solo si se pide
-
-Después de arreglar, volvé a mirar todos los escenarios, también el caso normal, para no romperlo.
 
 ## Errores típicos del agente
 

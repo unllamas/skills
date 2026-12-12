@@ -5,23 +5,36 @@ description: Revisión de solo lectura de un cambio de interfaz (una rama, cambi
 
 # Revisar un cambio de interfaz
 
-Esta skill hace UNA cosa: responder **"¿este cambio empeoró algo?"**, no "¿qué está mal en todo el sitio?". Es de solo lectura: no arregla, reporta. Bugs de lógica, tipos y seguridad son de la revisión de código general. Si ves uno, nombralo una vez y seguí.
+Esta skill hace UNA cosa: responder **"¿este cambio empeoró algo?"**, no "¿qué está mal en todo el sitio?".
 
-## 1. Alcance
+## Postura
+
+Un cambio de interfaz se rompe más por lo que se borra o se olvida que por lo que se agrega: un `aria-label` que desaparece, un estado vacío que nadie hizo, una pantalla hermana que quedó vieja. La revisión mira el diff y su alrededor, no el sitio entero. Bugs de lógica, tipos y seguridad son de la revisión de código general: si ves uno, nombralo una vez y seguí.
+
+## Reglas duras
+
+1. **Solo lectura.** No arregla, reporta. No cambia de rama ni usa `git stash`.
+2. **Solo el diff y su radio de impacto.** Lockfiles, datos y archivos generados quedan afuera.
+3. **Nunca revises el último commit por tu cuenta.** Si no hay un objetivo claro, se pregunta.
+4. **Cada hallazgo con su línea** (`ruta/archivo.tsx:línea`), su gravedad y su estado.
+5. **Lo que no se pudo mirar se marca "Sin verificar"**, no "se ve bien".
+6. **Siempre hay veredicto**: `Bloquear` si queda algo de gravedad `Alta`, `Aprobar` si no.
+
+## Flujo
+
+### 1. Alcance
 
 Sin un objetivo dado, se elige en este orden:
 
 1. Si la rama tiene commits que la base no tiene: `git diff $(git merge-base origin/dev HEAD)` (en un hotfix, `origin/main`), más lo no commiteado. Decí cuántos commits y cuántos archivos sin commitear entraron.
 2. Si solo hay cambios sin commitear, esos.
-3. Si no hay nada, **preguntá**: el PR abierto de la rama, el último commit u otra rama. Nunca revises el último commit por tu cuenta.
+3. Si no hay nada, preguntá: el PR abierto de la rama, el último commit u otra rama.
 
-Quedan fuera del alcance los lockfiles, los datos y los archivos generados.
+### 2. Radio de impacto
 
-## 2. Radio de impacto
+Un archivo cambiado es una pista. Revisá las pantallas donde aparece: quién lo importa (un salto), y dos saltos si es un token global o un componente del paquete de UI compartido. Revisá cinco pantallas como máximo y decí cuántas quedaron sin revisar. Si hace falta verlas, sacá capturas de la copia actual con un navegador headless.
 
-Un archivo cambiado es una pista. Revisá las pantallas donde aparece: quién lo importa (un salto), y dos saltos si es un token global o un componente del paquete de UI compartido. Revisá cinco pantallas como máximo y decí cuántas quedaron sin revisar.
-
-## 3. Leer lo que se borró
+### 3. Leer lo que se borró
 
 En cada `-` del diff, buscá señales que desaparecen sin reemplazo:
 
@@ -34,7 +47,7 @@ En cada `-` del diff, buscá señales que desaparecen sin reemplazo:
 
 Si el mismo efecto reaparece en otro lado del diff, no es regresión.
 
-## 4. ¿Hace lo que dice?
+### 4. ¿Hace lo que dice?
 
 Contra el pedido, el PR o el mensaje del commit, buscá lo que **falta**:
 
@@ -43,7 +56,7 @@ Contra el pedido, el PR o el mensaje del commit, buscá lo que **falta**:
 - **Pantallas hermanas**: algo agregado en una pantalla y no en las que tienen la misma forma.
 - **Textos nuevos** que no coinciden con los nombres que ya usa el producto.
 
-## 5. Chequeos rápidos en el diff
+### 5. Chequeos rápidos en el diff
 
 | Si aparece | Hallazgo |
 |---|---|
@@ -57,9 +70,7 @@ Contra el pedido, el PR o el mensaje del commit, buscá lo que **falta**:
 | "acá", "ver más" suelto, "¡Ups!", "Algo salió mal", "exitosamente" | Ver `escribir-copy` |
 | Card dentro de card, etiquetita sobre un título, gradiente | Ver `ui-para-gente-que-no-lee` |
 
-## 6. Reporte
-
-Solo lectura: no cambies de rama ni uses `git stash`. Si hace falta verlo, sacá capturas de la copia actual con un navegador headless. Si no se pudo mirar, marcalo "Sin verificar".
+## Formato del reporte
 
 | Gravedad | Tema | Estado | Dónde | Antes | Después | Por qué |
 |---|---|---|---|---|---|---|
@@ -72,9 +83,8 @@ Solo lectura: no cambies de rama ni uses `git stash`. Si hace falta verlo, sacá
   - `Nuevo`: lo causó el cambio.
   - `Regresión`: empeoró algo que estaba bien.
   - `Previo`: ya estaba. Tres como máximo, al final.
-- **Dónde**: `ruta/archivo.tsx:línea`.
 
-Cerrá con **`Bloquear`** si queda algo de gravedad `Alta`, o con **`Aprobar`** si no. Si no hay hallazgos: "Sin problemas de interfaz en este cambio", más lo que se revisó.
+Cerrá con el veredicto. Si no hay hallazgos: "Sin problemas de interfaz en este cambio", más lo que se revisó.
 
 ## Errores típicos del agente
 

@@ -5,7 +5,20 @@ description: SEO para buscadores y GEO para motores de IA en un sitio de conteni
 
 # SEO y GEO
 
-Esta skill hace UNA cosa: que cada página pública se pueda encontrar, citar y compartir bien. No es marketing de contenidos, sino la parte técnica que se rompe si nadie la cuida.
+Esta skill hace UNA cosa: que cada página pública se pueda encontrar, citar y compartir bien.
+
+## Postura
+
+No es marketing de contenidos, sino la parte técnica que se rompe si nadie la cuida. Un buscador o un motor de IA solo ve lo que está en el HTML servido, lo que tiene links que lleguen y lo que dice ser cada página. Todo lo demás, para ellos, no existe.
+
+## Reglas duras
+
+1. **Cada página pública tiene título, descripción, imagen para compartir y JSON-LD propios**, armados con el dato real de esa página.
+2. **El contenido está en el HTML servido**, legible sin ejecutar JavaScript.
+3. **Las URLs son estables y se leen.** Si una cambia, la vieja redirige con un 301.
+4. **Lo privado no se indexa**: `noindex` y fuera del sitemap.
+5. **El build se corta** si una página sale con `undefined`, `NaN` o `null` en el título, la descripción o el contenido.
+6. **Ninguna página queda sin links que lleguen a ella.**
 
 ## Cada página nueva
 
