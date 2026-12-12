@@ -1,0 +1,28 @@
+# Changelog
+
+Lo que cambió en las skills, día por día.
+
+## 2026-12-12
+
+### Agregado
+- `releases-y-changelog`: un release de GitHub por día y un `CHANGELOG.md` escrito a mano, con su plantilla.
+- Las skills se encuentran desde `.agents/skills` y `.claude/skills`, y las instrucciones del repo están en un solo `AGENTS.md`.
+
+### Cambiado
+- `ramas-y-releases` queda solo con ramas, PRs, publicación, hotfix y back merge. El release del día pasó a `releases-y-changelog`.
+
+## 2026-12-08
+
+### Agregado
+- `escribir-issues`: tipo, labels de área, títulos y cuerpo de cada issue.
+- `cerrar-el-ciclo` pide verificar los criterios antes de cerrar, y `ramas-y-releases` dice qué confirmar al publicar.
+- `ui-para-gente-que-no-lee` suma reglas para formularios.
+
+### Arreglado
+- `analizar-antes-de-codear` no se cargaba porque su frontmatter no era YAML válido.
+
+## 2026-10-26
+
+### Agregado
+- Las primeras 14 skills en español.
+- `ramas-y-releases` y cuatro skills más de interfaz, código y SEO.
