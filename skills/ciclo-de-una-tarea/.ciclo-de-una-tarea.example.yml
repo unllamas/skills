@@ -1,0 +1,85 @@
+# Configuración opcional de la skill ciclo-de-una-tarea.
+#
+# Para usarla, copiá este archivo a la raíz de tu repo como `.ciclo-de-una-tarea.yml`
+# y dejá solo lo que quieras fijar. Todo es opcional: sin este archivo, el agente
+# inspecciona el repo y pregunta lo que no puede inferir.
+#
+# Este archivo es una guía para el agente, no un mecanismo que se haga cumplir
+# solo. Nada acá habilita al agente a mergear, desplegar, crear issues sin
+# autorización ni tocar permisos o secretos: esas reglas no se configuran.
+#
+# Precedencia: lo que pide la persona > este archivo > las instrucciones del
+# repo > los defaults de la skill.
+
+version: 1
+
+# Rama de donde salen las ramas de trabajo y adonde apuntan los PRs.
+# Vacío: el agente la descubre (documentación del repo, rama por defecto del remoto)
+# o pregunta.
+base_branch: ""
+
+# Cómo se mantiene la rama al día con la base.
+sync:
+  strategy: rebase # rebase | merge
+  # Momentos en que el agente sincroniza.
+  when:
+    - before_start
+    - before_pull_request
+
+# Cuándo trabajar en un worktree separado.
+worktrees:
+  preference: auto # auto (según el estado del repo) | always | never
+  # Dónde crearlos. Vacío: fuera de la carpeta del repo.
+  location: ""
+
+# Nombres de rama. Variables: {type}, {issue}, {slug}.
+branches:
+  pattern: "{type}/{issue}-{slug}"
+  types: [feat, fix, docs, refactor, test, chore]
+
+# Mensajes de commit y títulos de PR.
+commits:
+  convention: conventional # conventional | free (seguir el estilo del historial)
+  reference_issue: true # mencionar el issue en el commit
+
+# Comandos de verificación del proyecto. Reemplazá los valores de ejemplo por
+# los comandos reales. Los que tienen required: true no se pueden omitir:
+# si no se pueden correr, el agente lo reporta.
+verification:
+  commands:
+    - name: tests
+      run: "<comando que corre los tests>"
+      required: true
+    - name: lint
+      run: "<comando que corre el linter en modo verificación>"
+      required: true
+    - name: typecheck
+      run: "<comando que verifica los tipos>"
+      required: false
+    - name: build
+      run: "<comando que compila o empaqueta>"
+      required: false
+
+# Pull Requests.
+pull_requests:
+  # Plantilla del cuerpo. Vacío: la del repo si existe, o la de la skill.
+  template: ""
+  draft_until_verified: true # abrir como borrador hasta que la verificación pase
+  # Usuarios o equipos a los que se les pide revisión.
+  reviewers: []
+
+# Merge. La decisión de mergear es siempre de una persona; esto solo documenta
+# cómo se hace cuando la persona lo ordena.
+merge:
+  method: squash # squash | merge | rebase
+  required_approvals: 1
+  # human-approval: el agente mergea solo con la orden explícita de una persona,
+  # y solo el PR que esa persona nombró. No existe un valor que lo deje mergear solo.
+  policy: human-approval
+
+# Despliegue. Siempre lo autoriza una persona.
+deployment:
+  policy: human-approval
+  # Cómo se despliega en este proyecto, para que el agente lo sepa explicar.
+  # Ejemplos: "automático al mergear a la base", "manual desde el panel del proveedor".
+  process: ""
