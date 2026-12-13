@@ -22,7 +22,7 @@ Un issue es una nota para no perder algo, no un documento. Si hace falta leer tr
 4. **`needs: decision`** solo si falta una decisión para avanzar. Se saca cuando la decisión está tomada y queda escrita en el issue.
 5. **Milestones solo si el repo los usa**, y por fase del producto (`v1`, `Piloto`, `Después`), no por fecha.
 6. **Relaciones**: si un issue agrupa varios entregables, los hijos van como sub-issues (`gh issue edit <padre> --add-sub-issue <hijo>`). Si uno no puede avanzar sin otro, `blocked by` en la UI del issue. Lo demás, una mención `#N` en el cuerpo.
-7. **Nada se crea ni se cambia sin el ok de la persona.** Si te piden "proponé", mostrás el borrador y esperás.
+7. **El issue de la tarea se crea sin esperar.** Si una tarea de código no tiene issue, el agente lo crea para que el PR tenga contexto. Todo lo demás (issues de seguimiento, cambios a issues que ya existen, o cuando piden "proponé") se muestra como borrador y espera el ok.
 
 ## Título
 
@@ -75,4 +75,4 @@ gh issue edit 22 --type Feature \
 | Abre tres issues de un mismo tema | Uno, y sub-issues si se parte en entregables |
 | Título en otro idioma o con `[bug]` | `<Sección>: <qué>` en el idioma del equipo |
 | Cuerpo largo con contexto que nadie pidió | Problema, propuesta, criterios |
-| Crea el issue sin mostrar el borrador | Mostrar y esperar el ok |
+| Crea un issue de seguimiento o edita uno ajeno sin mostrar el borrador | Mostrar y esperar el ok |

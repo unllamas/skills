@@ -2,6 +2,14 @@
 
 Lo que cambió en las skills, día por día.
 
+## 2026-12-13
+
+### Agregado
+- `ciclo-de-una-tarea`: el ciclo completo de una tarea, del issue al PR. No se implementa sin un issue (si no existe, el agente lo crea) y el merge y el despliegue los decide una persona. Incluye referencias por etapa, plantillas de plan y de PR, y una configuración opcional por proyecto.
+
+### Cambiado
+- `escribir-issues`: si una tarea de código no tiene issue, el agente lo crea sin esperar el ok. Los issues de seguimiento y los cambios a issues que ya existen siguen esperando la confirmación.
+
 ## 2026-12-12
 
 ### Agregado
