@@ -5,7 +5,7 @@ description: Arma un release de GitHub por día con un workflow y lleva a mano u
 
 # Releases y changelog
 
-Esta skill hace UNA cosa: que quede registrado qué llegó a producción, una sola vez y para quien lo va a leer. Cómo llega un cambio a producción está en `ramas-y-releases`.
+Esta skill hace UNA cosa: que quede registrado qué llegó a producción, una sola vez y para quien lo va a leer. Cómo llega un cambio a producción está en `ramas-y-releases`. Cómo agrupar las notas por tipo de commit y calcular una versión está en `escribir-commits`.
 
 ## Postura
 
@@ -58,7 +58,7 @@ La [plantilla](plantillas/CHANGELOG.md) arranca así:
 
 1. Al cerrar el día, o al día siguiente, abrí el release del día: `gh release view <fecha>`.
 2. Juntá los PRs por lo que cambia para la persona, no por PR. Tres PRs del mismo buscador son una línea.
-3. Descartá lo que no se nota afuera: `refactor`, `test`, `ci`, `build`, `chore`.
+3. Descartá lo que no se nota afuera: `refactor`, `test`, `ci`, `build`, `chore`. Los tipos de los commits hacen el primer filtro (`escribir-commits`).
 4. Escribí la sección del día y abrí el PR.
 
 ## Errores típicos del agente

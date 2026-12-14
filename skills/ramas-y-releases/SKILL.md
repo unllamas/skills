@@ -5,7 +5,7 @@ description: Lleva cada cambio por la rama correcta, de `dev` a `main` y con hot
 
 # Ramas y releases
 
-Esta skill hace UNA cosa: que cada cambio entre por la puerta correcta y llegue hasta donde se pidió, sin pisar producción ni dejar ramas desincronizadas. Para qué significa "terminado" y cómo se reporta, ver `cerrar-el-ciclo`. El release del día y el `CHANGELOG.md` están en `releases-y-changelog`.
+Esta skill hace UNA cosa: que cada cambio entre por la puerta correcta y llegue hasta donde se pidió, sin pisar producción ni dejar ramas desincronizadas. Para qué significa "terminado" y cómo se reporta, ver `cerrar-el-ciclo`. El release del día y el `CHANGELOG.md` están en `releases-y-changelog`, y cómo se escribe cada commit, en `escribir-commits`.
 
 ## Postura
 
@@ -100,15 +100,7 @@ gh pr create --base dev --title "chore: back merge main → dev"   # merge commi
 
 ## Mensajes de commit y títulos de PR
 
-[Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `<tipo>(<ámbito>): <descripción>`, con cuerpo y pies (`BREAKING CHANGE:`, `Co-Authored-By:`) opcionales.
-
-- **Tipo y ámbito van en inglés**, porque los leen las herramientas. **La descripción y el cuerpo van en el idioma del equipo**, en minúscula y sin punto final.
-- **El ámbito es la carpeta o el paquete** (`web`, `ui`, `api`, `data`, `docs`, `ci`). Se omite si el cambio cruza todo el repo.
-- **Con squash, el título del PR es el commit que queda.** Tiene que entenderse solo.
-- **Lo que rompe un contrato** (una columna de un CSV publicado, un endpoint público) lleva `!` y un pie `BREAKING CHANGE:` con la migración.
-- **Tipos**: `feat` (algo nuevo que se ve o se usa), `fix` (arreglo), `docs` (documentación, procesos o skills), `refactor`, `perf`, `test`, `build`, `ci`, `style` (formato del código, no el diseño), `chore` (datos, publicaciones, back merge) y `revert`.
-
-Se controla con un hook `commit-msg` y, en cada PR, con el workflow [`titulo-del-pr.yml`](plantillas/workflows/titulo-del-pr.yml).
+Con la estructura de [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<scope>): <description>`, con todo el formato en inglés y la descripción en el idioma del equipo. Con squash, el título del PR es el commit que queda, así que tiene que entenderse solo. Los tipos, el `!` de lo que rompe, los pies y el workflow que valida el título están en `escribir-commits`.
 
 ## Configuración recomendada en GitHub
 
