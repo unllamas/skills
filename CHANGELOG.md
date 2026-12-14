@@ -2,6 +2,11 @@
 
 Lo que cambió en las skills, día por día.
 
+## 2026-12-14
+
+### Agregado
+- `declarar-llamadas-a-api`: cómo declarar cada llamada a la API en un front de React, con schema, función que pide y hook de TanStack Query en un archivo por endpoint, un cliente único que maneja los errores y mutaciones que invalidan lo que cambian. Es la primera de una sección nueva de skills para React.
+
 ## 2026-12-13
 
 ### Agregado
