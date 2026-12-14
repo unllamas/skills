@@ -31,6 +31,7 @@ En Windows, los symlinks necesitan el modo desarrollador activado y `git config 
 
 ## Git
 
+- Cada tarea sigue `skills/ciclo-de-una-tarea`: issue primero, rama propia, verificación y PR vinculado. El merge lo decide una persona.
 - Una rama por tarea desde `main` (`feat/…`, `fix/…`, `docs/…`), PR a `main` con squash. `main` es lo que se publica.
 - Commits y títulos de PR en Conventional Commits, con la descripción en español (`feat: …`, `fix: …`).
 - Issues según `skills/escribir-issues`.
