@@ -33,7 +33,7 @@ Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escrib
 
 ### Git y entregas
 
-- **[ciclo-de-una-tarea](./skills/ciclo-de-una-tarea/SKILL.md)**: el ciclo completo de una tarea, del issue al PR. Issue primero (si no existe, el agente lo crea), trabajo aislado, causa raíz, verificación sin inventar resultados y PR vinculado. El merge y el despliegue los decide una persona. Sirve para cualquier stack y se configura con un `.ciclo-de-una-tarea.yml` opcional. Más abajo está [el detalle](#ciclo-de-una-tarea).
+- **[ciclo-de-una-tarea](./skills/ciclo-de-una-tarea/SKILL.md)**: el ciclo completo de una tarea, del issue al PR. Issue primero (si no existe, el agente lo crea), trabajo aislado, causa raíz, verificación sin inventar resultados y PR vinculado. El merge y el despliegue los decide una persona. Sirve para cualquier stack y se configura con un `.ciclo-de-una-tarea.yml` opcional.
 - **[ramas-y-releases](./skills/ramas-y-releases/SKILL.md)**: flujo `dev`/`main`. Rama por tarea con squash a `dev`, publicación con merge commit, hotfix desde `main` con back merge y Conventional Commits. El agente no mergea sin pedido explícito. Incluye la plantilla de PR y el workflow de back merge.
 - **[releases-y-changelog](./skills/releases-y-changelog/SKILL.md)**: un release de GitHub por día, armado por un workflow, y un `CHANGELOG.md` a mano para quien usa el producto. Incluye el workflow del release diario y la plantilla del changelog.
 - **[escribir-commits](./skills/escribir-commits/SKILL.md)**: commits y títulos de PR con la estructura de Conventional Commits 1.0.0, todo en inglés salvo la descripción, y qué hace cada tipo en un release. Incluye cómo filtrar el historial por tipo, el workflow que valida el título, el que etiqueta cada PR por tipo y la configuración para que las notas de GitHub salgan agrupadas, y el cálculo de la versión.
@@ -65,47 +65,6 @@ Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escrib
 - **[orquestar-subagentes](./skills/orquestar-subagentes/SKILL.md)**: el orquestador va en el modelo capaz y los subagentes en uno barato, con alcances que no se pisan, reportes cortos y sesiones por etapa.
 - **[traspasar-a-otro-agente](./skills/traspasar-a-otro-agente/SKILL.md)**: prompts de traspaso con reglas negativas y una condición de cierre verificable.
 - **[instrumentar-analitica](./skills/instrumentar-analitica/SKILL.md)**: cada feature define sus eventos, se excluyen las cuentas internas y los cambios se deciden con datos y se miden después.
-
-## ciclo-de-una-tarea
-
-Es una metodología para que un agente lleve una tarea de software de principio a fin, de forma trazable, en cualquier lenguaje, framework o repo. Usa GitHub Issues y Pull Requests como primera implementación, y todo lo específico de GitHub está aislado en dos de sus referencias.
-
-**Qué resuelve.** Los agentes tienden a fallar de dos maneras. Se quedan cortos cuando empiezan a codear sin una tarea definida, amplían el alcance sin avisar o dicen "listo" sin haber verificado. Se pasan de largo cuando crean issues, mergean o despliegan sin que nadie se lo pida. La skill fija un ciclo con un límite claro: el agente prepara el cambio y una persona decide si entra.
-
-**El ciclo:**
-
-1. **Identificar la tarea.** Encontrar el issue o, si no existe, crearlo.
-2. **Entender el issue.** Alcance, criterios, comentarios y dependencias.
-3. **Inspeccionar el repo.** Instrucciones, estado de Git, convenciones y comandos.
-4. **Planificar.** Un plan proporcional, que se confirma si la tarea es riesgosa.
-5. **Aislar el trabajo.** Descubrir la rama base y crear una rama, con worktree cuando conviene.
-6. **Implementar.** Ir a la causa raíz, en pasos chicos.
-7. **Verificar.** Tests, lint, tipos, build, prueba en ejecución y criterios de aceptación.
-8. **Entregar.** Commits y un PR vinculado al issue.
-9. **Aprobación y cierre.** Una persona mergea. Después, cerrar el issue, limpiar y reportar.
-
-**Usarla con Claude Code.** Instalá el repo con `npx skills@latest add unllamas/skills` o copiá `skills/ciclo-de-una-tarea/` a `~/.claude/skills/` (global) o a `.claude/skills/` (por proyecto). Claude Code la carga sola cuando empezás una tarea de código ("resolvé el issue #12", "arreglá este bug"). También se puede invocar con `/ciclo-de-una-tarea`. Sigue el formato abierto de Agent Skills, así que también funciona con otros agentes que leen `SKILL.md`.
-
-**Estructura:**
-
-```
-skills/ciclo-de-una-tarea/
-├── SKILL.md                          ← punto de entrada: reglas, ciclo y permisos
-├── .ciclo-de-una-tarea.example.yml   ← configuración opcional de ejemplo
-├── references/
-│   ├── gestion-de-tareas.md          ← encontrar, validar y crear issues (GitHub)
-│   ├── flujo-de-git.md               ← rama base, ramas, worktrees, sincronización, commits y limpieza
-│   ├── implementacion.md             ← análisis, causa raíz, alcance, plan y dependencias
-│   ├── verificacion.md               ← qué verificar y cómo reportarlo
-│   └── entrega.md                    ← PR, revisión, merge, despliegue, cierre y reporte (GitHub)
-└── plantillas/
-    ├── plan-de-implementacion.md     ← plan proporcional a la tarea
-    └── descripcion-del-pr.md         ← cuerpo del PR, si el repo no tiene uno propio
-```
-
-**Configuración por proyecto.** Es opcional. Copiá [.ciclo-de-una-tarea.example.yml](./skills/ciclo-de-una-tarea/.ciclo-de-una-tarea.example.yml) a la raíz de tu repo como `.ciclo-de-una-tarea.yml` para fijar la rama base, la sincronización, los worktrees, los nombres de rama, los commits, los comandos de verificación, la plantilla de PR, los revisores y las políticas de merge y despliegue. Sin ese archivo, el agente inspecciona el repo y pregunta lo que no puede inferir. El archivo es una guía para el agente: nada lo hace cumplir automáticamente, y no puede aflojar las reglas de seguridad.
-
-**Autonomía y seguridad.** El agente es semiautónomo. Puede leer issues y el repo, crear el issue de la tarea si no existe, planificar, crear ramas y worktrees, implementar, correr checks, commitear, abrir PRs y comentar el issue. Necesita la autorización explícita de una persona para crear issues de seguimiento, ampliar el alcance o sumar dependencias. Nunca mergea, despliega a producción, cambia permisos o secretos ni saltea revisiones o protecciones por su cuenta. Si una persona le ordena mergear, la orden vale solo para el PR que nombró.
 
 ## Inspiración
 
