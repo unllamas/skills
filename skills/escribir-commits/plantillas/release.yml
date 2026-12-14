@@ -1,0 +1,24 @@
+# Secciones de las notas que genera GitHub para cada release (también las del release
+# del día). Va en .github/release.yml. Agrupa los PRs por las labels que pone
+# etiquetar-por-tipo.yml a partir del título en Conventional Commits.
+# Cada PR aparece en la primera sección que coincide, así que "rompe" va primero.
+
+changelog:
+  exclude:
+    labels:
+      - back-merge
+  categories:
+    - title: Rompe algo
+      labels: [rompe]
+    - title: Nuevo
+      labels: ["tipo:feat"]
+    - title: Arreglos
+      labels: ["tipo:fix"]
+    - title: Mejoras de rendimiento
+      labels: ["tipo:perf"]
+    - title: Documentación
+      labels: ["tipo:docs"]
+    - title: Interno
+      labels: ["tipo:refactor", "tipo:test", "tipo:build", "tipo:ci", "tipo:style", "tipo:chore", "tipo:revert"]
+    - title: Otros
+      labels: ["*"]

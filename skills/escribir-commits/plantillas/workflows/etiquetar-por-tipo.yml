@@ -1,0 +1,53 @@
+# Pone a cada PR la label tipo:<tipo> según su título en Conventional Commits, y la label
+# "rompe" si el título lleva "!" o el cuerpo un "BREAKING CHANGE:". Con .github/release.yml,
+# las notas de cada release salen agrupadas por tipo.
+#
+# Usa pull_request_target para poder etiquetar PRs que vienen de forks. No hace checkout
+# ni corre código del PR: solo lee el título y el cuerpo, que pasan por variables de entorno.
+
+name: Etiquetar por tipo
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  etiquetar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Label según el título
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          TIPO="$(printf '%s' "$TITLE" | sed -nE 's/^([a-z]+)(\([^)]*\))?!?: .+/\1/p')"
+          case "$TIPO" in
+            feat|fix|perf|refactor|docs|test|build|ci|style|chore|revert) ;;
+            *) echo "El título no sigue Conventional Commits; lo marca el check del título."; exit 0 ;;
+          esac
+
+          ROMPE=no
+          printf '%s' "$TITLE" | grep -qE '^[a-z]+(\([^)]*\))?!: ' && ROMPE=si
+          printf '%s\n' "$BODY" | grep -qE '^BREAKING[ -]CHANGE: ' && ROMPE=si
+
+          gh label create "tipo:$TIPO" --color C5DEF5 --description "Conventional Commits: $TIPO" --force > /dev/null
+          gh label create rompe --color B60205 --description "Rompe un contrato: sube la versión mayor" --force > /dev/null
+
+          # Saca las labels de tipo que ya no corresponden (el título se pudo editar).
+          for VIEJA in $(gh pr view "$PR" --json labels -q '.labels[].name' | grep -E '^(tipo:|rompe$)' || true); do
+            if [ "$VIEJA" != "tipo:$TIPO" ] && { [ "$VIEJA" != rompe ] || [ "$ROMPE" = no ]; }; then
+              gh pr edit "$PR" --remove-label "$VIEJA"
+            fi
+          done
+
+          gh pr edit "$PR" --add-label "tipo:$TIPO"
+          [ "$ROMPE" = si ] && gh pr edit "$PR" --add-label rompe
+          echo "PR #$PR: tipo:$TIPO, rompe: $ROMPE"
