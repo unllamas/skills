@@ -100,7 +100,7 @@ gh pr create --base dev --title "chore: back merge main → dev"   # merge commi
 
 ## Mensajes de commit y títulos de PR
 
-En [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `<tipo>(<ámbito>): <descripción>`. Con squash, el título del PR es el commit que queda, así que tiene que entenderse solo. Los tipos, el `!` de lo que rompe, los pies y el workflow que valida el título están en `escribir-commits`.
+Con la estructura de [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `<type>(<scope>): <description>`, con todo el formato en inglés y la descripción en el idioma del equipo. Con squash, el título del PR es el commit que queda, así que tiene que entenderse solo. Los tipos, el `!` de lo que rompe, los pies y el workflow que valida el título están en `escribir-commits`.
 
 ## Configuración recomendada en GitHub
 

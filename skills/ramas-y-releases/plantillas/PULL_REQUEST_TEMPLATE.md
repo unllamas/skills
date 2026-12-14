@@ -1,7 +1,7 @@
 <!--
 Plantilla de PR. Va en .github/pull_request_template.md y vale para personas y agentes.
 - Base: `dev` para todo lo nuevo; `main` solo para una publicación (desde `dev`) o un hotfix.
-- Título en Conventional Commits: `<tipo>(<ámbito>): <descripción>`. Con squash, es el commit que queda.
+- Título en Conventional Commits 1.0.0: `<type>(<scope>): <description>`, todo en inglés salvo la descripción. Con squash, es el commit que queda.
 - Marcá [x] lo que revisaste y tachá con ~~…~~ lo que no aplica, diciendo por qué. No borres ítems.
 - Un agente completa cada punto mirando el diff (`git diff origin/dev...HEAD`) y corriendo los comandos, no de memoria.
 -->

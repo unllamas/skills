@@ -5,7 +5,7 @@ Lo que cambió en las skills, día por día.
 ## 2026-12-13
 
 ### Agregado
-- `escribir-commits`: cómo escribir commits y títulos de PR en Conventional Commits para armar releases con el historial. Incluye qué hace cada tipo en las notas, el changelog y la versión, un workflow que etiqueta cada PR por tipo y la configuración para que las notas de GitHub salgan agrupadas.
+- `escribir-commits`: cómo escribir commits y títulos de PR con la estructura de Conventional Commits 1.0.0, todo en inglés salvo la descripción, para armar releases con el historial. Incluye qué hace cada tipo en las notas, el changelog y la versión, un workflow que etiqueta cada PR por tipo y la configuración para que las notas de GitHub salgan agrupadas.
 - `ciclo-de-una-tarea`: el ciclo completo de una tarea, del issue al PR. No se implementa sin un issue (si no existe, el agente lo crea) y el merge y el despliegue los decide una persona. Incluye referencias por etapa, plantillas de plan y de PR, y una configuración opcional por proyecto.
 
 ### Cambiado

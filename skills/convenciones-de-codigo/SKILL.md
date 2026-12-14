@@ -24,7 +24,7 @@ No es una guía de estilo de un lenguaje, sino las reglas que se repiten en cual
 ## Idioma
 
 - **En inglés va el código**: variables, funciones, tipos, nombres de archivo de código, ids de eventos y comentarios técnicos breves.
-- **En el idioma del equipo va todo lo demás**: documentación, README, instrucciones para agentes, skills, textos que ve la gente, rutas públicas y la descripción de los commits. En Conventional Commits, el tipo y el ámbito siguen en inglés.
+- **En el idioma del equipo va todo lo demás**: documentación, README, instrucciones para agentes, skills, textos que ve la gente, rutas públicas y la descripción de los commits. En Conventional Commits, todo el formato (tipo, ámbito y tokens de los pies) sigue en inglés.
 - **Los contratos públicos no se renombran.** Columnas de un CSV publicado, campos de una API pública o rutas indexadas se cambian solo con un plan de migración y un `BREAKING CHANGE`.
 - **Lo viejo se migra al tocarlo.** Si un archivo está en otro idioma o con otra convención, se pasa a la nueva cuando se lo edita, sin refactors masivos de pasada.
 - **Las respuestas del agente van en el idioma de quien escribe.**
