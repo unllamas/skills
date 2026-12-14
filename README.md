@@ -59,6 +59,12 @@ Para sumar otro agente, se agrega un symlink a `skills/`. Las reglas para escrib
 - **[revisar-cambio-de-interfaz](./skills/revisar-cambio-de-interfaz/SKILL.md)**: revisión de solo lectura de un diff de UI, con gravedad, estado y veredicto.
 - **[seo-y-geo](./skills/seo-y-geo/SKILL.md)**: títulos, JSON-LD, HTML prerenderizado, imágenes para compartir, sitemap, robots y `llms.txt`.
 
+### React
+
+Suponen React y lo dicen en su Postura. Salen en parte de [bulletproof-react](https://github.com/alan2207/bulletproof-react) (MIT).
+
+- **[declarar-llamadas-a-api](./skills/declarar-llamadas-a-api/SKILL.md)**: cada endpoint en su archivo, con schema, función que pide y hook de TanStack Query, sobre un cliente único con interceptor. Las claves de caché salen de una sola función y cada mutación invalida lo que cambia.
+
 ### Datos, agentes y medición
 
 - **[cuidar-datos-sensibles](./skills/cuidar-datos-sensibles/SKILL.md)**: secretos, datos personales y lo dicho en el chat no entran al repo.
